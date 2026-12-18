@@ -1,0 +1,19 @@
+/* Agricultural Engineering visual treatments */
+.agricultural-page .fab-hero h1 span,.agricultural-page .capabilities-section h2 span,.agricultural-page .related-heading h2 span{color:#8ce36e}
+.agricultural-page .visual-hero-agri{background:linear-gradient(125deg,#203c36 0%,#15221b 48%,#536044 100%)}
+.agricultural-page .visual-pumps{background:linear-gradient(130deg,#21423a,#121b16 55%,#596a37)}
+.agricultural-page .visual-bowsers{background:linear-gradient(130deg,#39443b,#151c17 58%,#66704e)}
+.agricultural-page .visual-trailers{background:linear-gradient(130deg,#4a432d,#171d15 58%,#80632f)}
+.agricultural-page .visual-livestock{background:linear-gradient(130deg,#4b4932,#171d15 58%,#8a7541)}
+.agricultural-page .visual-hero-agri .visual-frame{width:62%;height:43%;left:19%;top:27%;border-color:rgba(191,222,172,.42);transform:perspective(300px) rotateX(13deg) rotateZ(-5deg)}
+.agricultural-page .visual-pumps .visual-frame{width:39%;height:42%;left:30%;top:29%;border-width:3px;transform:skewY(-8deg) rotate(-5deg);border-color:rgba(140,227,110,.48)}
+.agricultural-page .visual-pumps .frame-b{width:20%;height:52%;left:53%;top:23%;transform:rotate(12deg)}
+.agricultural-page .visual-bowsers .visual-frame{width:55%;height:40%;left:22%;top:31%;border-width:3px;transform:perspective(260px) rotateX(12deg) rotateZ(-5deg)}
+.agricultural-page .visual-bowsers .frame-b{width:38%;height:28%;left:31%;top:37%;transform:skewY(-8deg)}
+.agricultural-page .visual-trailers .visual-frame{width:62%;height:37%;left:18%;top:32%;border-width:3px;transform:skewY(-12deg) rotate(-7deg)}
+.agricultural-page .visual-trailers .frame-b{width:18%;height:45%;left:60%;top:25%;transform:skewY(-12deg) rotate(-7deg)}
+.agricultural-page .visual-livestock .visual-frame{width:55%;height:48%;left:23%;top:26%;border-width:3px;transform:perspective(260px) rotateX(7deg) rotateZ(-5deg)}
+.agricultural-page .visual-livestock .frame-b{width:40%;height:28%;left:30%;top:38%;transform:rotate(3deg)}
+.agricultural-page .agri-visual .visual-caption strong{max-width:75%;text-wrap:balance}
+.agricultural-page .related-card .fabrication-visual{min-height:150px}
+@media(max-width:650px){.agricultural-page .fab-hero h1{font-size:clamp(43px,12vw,66px)}.agricultural-page .fab-hero .fabrication-visual{aspect-ratio:1.3}.agricultural-page .visual-caption small{max-width:240px;line-height:1.5}}

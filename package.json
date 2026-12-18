@@ -10,9 +10,23 @@
     "format": "biome format --write"
   },
   "dependencies": {
+    "@lexical/history": "^0.54.0",
+    "@lexical/html": "^0.54.0",
+    "@lexical/list": "^0.54.0",
+    "@lexical/react": "^0.54.0",
+    "@lexical/rich-text": "^0.54.0",
+    "@lexical/selection": "^0.54.0",
+    "@lexical/utils": "^0.54.0",
+    "cookies-next": "^6.2.0",
+    "lexical": "^0.54.0",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-icons": "^5.7.0",
+    "react-toastify": "^11.2.0",
+    "swiper": "^14.5.0",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",

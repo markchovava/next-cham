@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowUpRight, FiArrowRight, FiMenu, FiX, FiChevronDown, FiMapPin, FiPhone, FiMail } from "react-icons/fi";
+import { NAVDATA } from "@/_data/NAVDATA";
 
 const services = [
   { no: "01", title: "Steel & Industrial Fabrication", short: "Fabrication", desc: "Custom structural steelwork, containers, skip bins, trailers, and specialized equipment for industrial operations built to global engineering standards.", tag: "MADE TO PERFORM", visual: "steel" },
@@ -33,7 +34,7 @@ function ImagePlaceholder({ label, variant, large = false }: { label: string; va
       <div className="placeholder-cross cross-one" /><div className="placeholder-cross cross-two" />
       <div className="placeholder-orbit" />
       <div className="placeholder-center"><span className="placeholder-index">CHARMTEQ / VISUAL {variant.toUpperCase()}</span><span className="placeholder-label">{label}</span><span className="placeholder-hint">IMAGE PLACEHOLDER — REPLACE WITH PROJECT PHOTOGRAPHY</span></div>
-      <span className="placeholder-corner">CQ—{variant.slice(0,2).toUpperCase()}</span>
+      <span className="placeholder-corner">CQ—{variant.slice(0, 2).toUpperCase()}</span>
     </div>
   );
 }
@@ -41,7 +42,7 @@ function ImagePlaceholder({ label, variant, large = false }: { label: string; va
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [counts, setCounts] = useState([0,0,0]);
+  const [counts, setCounts] = useState([0, 0, 0]);
   const [counted, setCounted] = useState(false);
 
   useEffect(() => {
@@ -61,8 +62,8 @@ export default function Home() {
       const duration = 1500;
       const tick = (now: number) => {
         const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1-p, 4);
-        setCounts([Math.round(26*eased), Math.round(18*eased), Math.round(6*eased)]);
+        const eased = 1 - Math.pow(1 - p, 4);
+        setCounts([Math.round(26 * eased), Math.round(18 * eased), Math.round(6 * eased)]);
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -73,7 +74,7 @@ export default function Home() {
   }, [counted]);
 
   const closeMenu = () => setMenuOpen(false);
-  const navLinks = [["Home","#home"],["Who we are","#mission"],["Fabrication","#fabrication"],["Heavy Eng.","#heavy"],["Agri Eng.","#agri"],["Product Design","#design"],["Smart Tech","#smart"],["Site Support","#site"],["Contact","#contact"]];
+  const navLinks = NAVDATA;
 
   return (
     <>
@@ -113,13 +114,13 @@ export default function Home() {
             <Reveal><p className="display-statement">Engineering a better future, one <span>practical solution</span> at a time.</p></Reveal>
             <Reveal delay={.12} className="mission-detail"><p>We are committed to using our engineering expertise to create employment, develop young innovators, and contribute to sustainable industrial growth. Every project we undertake is another step toward building a stronger nation and a brighter future for Africa.</p><p>Based at 2 Park Road, Suburbs, Bulawayo, our highly skilled team designs, prototypes, and manufactures custom engineering products that transform productivity across agricultural and heavy industrial sectors.</p><a className="underlined-link" href="#solutions">Explore our capabilities <FiArrowUpRight /></a></Reveal>
           </div>
-          <div className="mission-stamp">LOCAL<br/>KNOW-HOW<br/><b>GLOBAL</b><br/>STANDARDS</div>
+          <div className="mission-stamp">LOCAL<br />KNOW-HOW<br /><b>GLOBAL</b><br />STANDARDS</div>
         </section>
 
         <section className="solutions" id="solutions">
-          <div className="solutions-heading section-pad"><div><div className="section-kicker"><span>02</span><span>WHAT WE DO</span></div><h2>Built to solve.<br/><span>Made to matter.</span></h2></div><p>From the first sketch to the final installation, we bring engineering ideas to life with precision, creativity and care.</p></div>
+          <div className="solutions-heading section-pad"><div><div className="section-kicker"><span>02</span><span>WHAT WE DO</span></div><h2>Built to solve.<br /><span>Made to matter.</span></h2></div><p>From the first sketch to the final installation, we bring engineering ideas to life with precision, creativity and care.</p></div>
           {services.map((service, index) => (
-            <article className={`service-row ${index % 2 ? "service-row-reverse" : ""}`} id={["fabrication","heavy","agri","design","smart","site"][index]} key={service.no}>
+            <article className={`service-row ${index % 2 ? "service-row-reverse" : ""}`} id={["fabrication", "heavy", "agri", "design", "smart", "site"][index]} key={service.no}>
               <Reveal className="service-copy">
                 <div className="service-meta"><span>{service.no} / 06</span><span>{service.tag}</span></div>
                 <h3>{service.title}</h3><p>{service.desc}</p>
@@ -131,17 +132,17 @@ export default function Home() {
         </section>
 
         <section className="process-section section-pad">
-          <div className="process-top"><div className="section-kicker"><span>03</span><span>OUR APPROACH</span></div><Reveal><h2>How we deliver<br/><span>excellence.</span></h2></Reveal><p>A structured engineering methodology from concept through to commissioning and ongoing support.</p></div>
-          <div className="process-grid">{process.map(([no,title,desc],i)=><Reveal className="process-card" delay={i*.08} key={no}><span className="process-no">{no}</span><div className="process-marker"><span /></div><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
+          <div className="process-top"><div className="section-kicker"><span>03</span><span>OUR APPROACH</span></div><Reveal><h2>How we deliver<br /><span>excellence.</span></h2></Reveal><p>A structured engineering methodology from concept through to commissioning and ongoing support.</p></div>
+          <div className="process-grid">{process.map(([no, title, desc], i) => <Reveal className="process-card" delay={i * .08} key={no}><span className="process-no">{no}</span><div className="process-marker"><span /></div><h3>{title}</h3><p>{desc}</p></Reveal>)}</div>
         </section>
 
         <section className="numbers-section" id="numbers">
-          <div className="numbers-inner">{[{value:counts[0],label:"PEOPLE ON THE TEAM"},{value:counts[1],label:"ENGINEERING SERVICES"},{value:counts[2],label:"CAPABILITY AREAS"}].map((item,i)=><Reveal className="number-item" key={item.label} delay={i*.1}><span className="number-value">{String(item.value).padStart(2,"0")}<sup>+</sup></span><span className="number-label">{item.label}</span></Reveal>)}</div>
+          <div className="numbers-inner">{[{ value: counts[0], label: "PEOPLE ON THE TEAM" }, { value: counts[1], label: "ENGINEERING SERVICES" }, { value: counts[2], label: "CAPABILITY AREAS" }].map((item, i) => <Reveal className="number-item" key={item.label} delay={i * .1}><span className="number-value">{String(item.value).padStart(2, "0")}<sup>+</sup></span><span className="number-label">{item.label}</span></Reveal>)}</div>
         </section>
 
         <section className="contact-cta section-pad" id="contact">
           <div className="section-kicker"><span>04</span><span>HAVE A PROJECT IN MIND?</span></div>
-          <Reveal><h2>Let’s make<br/><span>something work.</span></h2></Reveal>
+          <Reveal><h2>Let’s make<br /><span>something work.</span></h2></Reveal>
           <div className="contact-bottom"><p>Tell us what you’re trying to solve. Our team is ready to help turn your next engineering challenge into a practical solution.</p><a className="button button-primary" href="mailto:info@charmteq.com?subject=Project%20enquiry">Start a conversation <FiArrowUpRight /></a></div>
         </section>
       </main>
@@ -149,9 +150,9 @@ export default function Home() {
       <footer className="footer">
         <div className="footer-main">
           <div className="footer-brand"><Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={188} height={88} /><p>Engineering, innovation and technology for a stronger industrial future.</p></div>
-          <div className="footer-column"><h4>CAPABILITIES</h4>{services.map(s=><a key={s.no} href={`#${["fabrication","heavy","agri","design","smart","site"][Number(s.no)-1]}`}>{s.title}</a>)}</div>
+          <div className="footer-column"><h4>CAPABILITIES</h4>{services.map(s => <a key={s.no} href={`#${["fabrication", "heavy", "agri", "design", "smart", "site"][Number(s.no) - 1]}`}>{s.title}</a>)}</div>
           <div className="footer-column"><h4>EXPLORE</h4><a href="#mission">Who we are</a><a href="#solutions">Our solutions</a><a href="#contact">Contact & RFQ</a></div>
-          <div className="footer-column contact-column"><h4>GET IN TOUCH</h4><p><FiMapPin /> 2 Park Road, Suburbs,<br/>Bulawayo, Zimbabwe</p><a href="tel:+263292332117"><FiPhone /> +263 292 332117</a><a href="tel:+263779831688"><FiPhone /> +263 779 831 688</a><a href="mailto:info@charmteq.com"><FiMail /> info@charmteq.com</a></div>
+          <div className="footer-column contact-column"><h4>GET IN TOUCH</h4><p><FiMapPin /> 2 Park Road, Suburbs,<br />Bulawayo, Zimbabwe</p><a href="tel:+263292332117"><FiPhone /> +263 292 332117</a><a href="tel:+263779831688"><FiPhone /> +263 779 831 688</a><a href="mailto:info@charmteq.com"><FiMail /> info@charmteq.com</a></div>
         </div>
         <div className="footer-legal"><span>© 2026 CHARMTEQ Engineering. All rights reserved.</span><span>CREATIVITY IN WHAT WE SPEAK.</span><a href="https://hakili.co.zw/" target="_blank" rel="noreferrer">MADE BY HAKILI <FiArrowUpRight /></a></div>
       </footer>

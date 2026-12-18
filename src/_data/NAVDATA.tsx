@@ -1,0 +1,12 @@
+export const NAVDATA = [
+    ["Home", "/"],
+    ["Who we are", "/who-we-are"],
+    ["Fabrication", "/solutions/steel-and-industrial-fabrication"],
+    ["Heavy Eng.", "/solutions/heavy-engineering"],
+    ["Agri Eng.", "/solutions/agricultural-engineering"],
+    ["Product Design", "/solutions/product-design-and-rapid-rd"],
+    ["Smart Tech", "/solutions/smart-technology-and-podiums"],
+    ["Site Support", "/solutions/site-commissioning-and-support"],
+    ["News", "/news"],
+    ["Contact", "/#contact"],
+];
