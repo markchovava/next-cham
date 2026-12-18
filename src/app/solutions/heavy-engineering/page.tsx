@@ -1,75 +1,22 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { FiArrowUpRight, FiArrowRight, FiMenu, FiX, FiMapPin, FiPhone, FiMail, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import "../steel-and-industrial-fabrication/fabrication.css";
-import "./heavy-engineering.css";
-import { NAVDATA } from "@/_data/NAVDATA";
 
-const navItems = NAVDATA
+import { useState } from "react";
+import { FiArrowUpRight, FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
-const capabilities = [
-  ["01", "Mill Fabrication", "Complete ball and grinding mill fabrication, testing, and alignment."],
-  ["02", "Heavy Shaft Turning", "Heavy shaft turning, trunnion bearing housings, and gear ring mounting."],
-  ["03", "Dynamic Balancing", "Dynamic balancing, vibration testing, and industrial stress relief."],
-  ["04", "Plant Reconditioning", "Reconditioning and precision modifications of existing plant equipment."],
-];
+import Footer from "@/_components/footers/Footer";
+import Reveal from "@/_components/effects/Reveal";
+import Header from "@/_components/headers/Header";
+import { HEAVY_CAPABILITIESDATA, HEAVY_PRODUCTSDATA, HEAVY_RELATEDDATA } from "@/_data/HEAVYENGINEERINGDATA";
 
-const products = [
-  { id: "01", title: "Grinding Mill Shells", desc: "Industrial grinding mill shells, machined trunnion and bearing housings, and gear ring mountings.", type: "mill", code: "MILL / ROTATING MACHINERY" },
-  { id: "02", title: "Structural Base Frames", desc: "Fabricated structural base frames and heavy crusher support structures, built for strength, stability and reliable alignment.", type: "base", code: "STRUCTURAL / SUPPORT" },
-  { id: "03", title: "Shaft Machining", desc: "Precision shaft machining, keyway cutting, heavy line boring and alignment for demanding industrial applications.", type: "shaft", code: "MACHINING / ALIGNMENT" },
-  { id: "04", title: "Municipal Equipment", desc: "Municipal road maintenance equipment and large-scale assemblies designed for demanding field conditions.", type: "municipal", code: "MUNICIPAL / HEAVY DUTY" },
-];
+const capabilities = HEAVY_CAPABILITIESDATA;
 
-const related = [
-  { title: "Steel & Industrial Fabrication", href: "/solutions/steel-and-industrial-fabrication", type: "frames", desc: "Custom steelwork and industrial fabrication." },
-  { title: "Agricultural Engineering", href: "/solutions/agricultural-engineering", type: "agri", desc: "Practical equipment for productive agriculture." },
-  { title: "Product Design & Rapid R&D", href: "/solutions/product-design-and-rapid-rd", type: "design", desc: "From technical concept to tested prototype." },
-  { title: "Smart Technology & Podiums", href: "/solutions/smart-technology-and-podiums", type: "smart", desc: "Integrated technology and bespoke podium systems." },
-  { title: "Site Commissioning & Support", href: "/#site", type: "site", desc: "Installation, commissioning and ongoing support." },
-];
+const products = HEAVY_PRODUCTSDATA
 
-function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const reduce = useReducedMotion();
-  return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .16 }} transition={{ duration: .7, delay, ease: [0.22, 1, .36, 1] }}>{children}</motion.div>;
-}
+const related = HEAVY_RELATEDDATA;
 
-function Header() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", update, { passive: true }); update();
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-  return <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-    <div className="nav-shell">
-      <a href="/" className="brand" aria-label="CHARMTEQ Engineering home"><Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={162} height={76} priority /></a>
-      <nav className="desktop-nav" aria-label="Main navigation">{navItems.map(([label, href]) => <a key={label} href={href} className={label === "Heavy Eng." ? "active" : ""}>{label}</a>)}</nav>
-      <a className="nav-cta" href="/#contact">Start a project <FiArrowUpRight /></a>
-      <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <FiX /> : <FiMenu />}</button>
-    </div>
-    <motion.nav className="mobile-menu" initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: .25 }} aria-label="Mobile navigation">
-      {navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}<FiArrowUpRight /></a>)}
-      <a href="/#contact" onClick={() => setOpen(false)}>Start a project <FiArrowUpRight /></a>
-    </motion.nav>
-  </header>;
-}
 
-function Footer() {
-  return <footer className="footer">
-    <div className="footer-main">
-      <div className="footer-brand"><Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={188} height={88} /><p>We push the boundaries of engineering, creating practical solutions that contribute to a stronger industrial future.</p></div>
-      <div className="footer-column"><h4>SOLUTIONS</h4><a href="/solutions/steel-and-industrial-fabrication">Steel & Industrial Fabrication</a><a href="/solutions/heavy-engineering">Heavy Engineering</a><a href="/solutions/agricultural-engineering">Agricultural Engineering</a><a href="/solutions/product-design-and-rapid-rd">Product Design & Rapid R&D</a><a href="/solutions/smart-technology-and-podiums">Smart Technology & Podiums</a><a href="/#site">Site Commissioning & Support</a></div>
-      <div className="footer-column"><h4>COMPANY</h4><a href="/who-we-are">Who we are</a><a href="/who-we-are#leadership">Founder</a><a href="/#contact">News</a><a href="/#contact">Contact & RFQ</a></div>
-      <div className="footer-column contact-column"><h4>GET IN TOUCH</h4><p><FiMapPin /> 2 Park Road, Suburbs,<br />Bulawayo, Zimbabwe</p><a href="tel:+263292332117"><FiPhone /> +263 292 332117</a><a href="tel:+263779831688"><FiPhone /> +263 779 831 688</a><a href="mailto:info@charmteq.com"><FiMail /> info@charmteq.com</a></div>
-    </div>
-    <div className="footer-legal"><span>© 2026 CHARMTEQ Engineering. All rights reserved.</span><span>2 Park Road, Suburbs, Bulawayo, Zimbabwe</span><a href="https://hakili.co.zw/" target="_blank" rel="noreferrer">MADE BY HAKILI <FiArrowUpRight /></a></div>
-  </footer>;
-}
+
 
 function ProjectVisual({ type, label, code }: { type: string; label: string; code: string }) {
   return <div className={`fabrication-visual heavy-visual visual-${type}`} role="img" aria-label={`${label} image placeholder`}>
@@ -101,6 +48,8 @@ export default function HeavyEngineeringPage() {
 
       <section className="fab-contact-band"><div className="fab-wrap fab-contact-inner"><div><p className="fab-kicker">HAVE A REQUIREMENT?</p><h2>Let’s engineer<br /><span>the heavy work.</span></h2><p>Talk to our team about a mining, municipal or industrial engineering requirement. We’ll help shape a durable solution around your operation.</p></div><a className="fab-button" href="/#contact">START A PROJECT <FiArrowUpRight /></a></div></section>
     </main>
+
     <Footer />
+
   </>;
 }

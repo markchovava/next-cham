@@ -2,13 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { FiArrowUpRight, FiArrowRight, FiMenu, FiX, FiMapPin, FiPhone, FiMail, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import "../steel-and-industrial-fabrication/fabrication.css";
-import "./smart-technology.css";
+import { motion } from "motion/react";
+import { FiArrowUpRight, FiArrowRight, FiMenu, FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { NAVDATA } from "@/_data/NAVDATA";
 import Reveal from "@/_components/effects/Reveal";
 import SmartVisual from "@/_components/effects/SmartVisual";
+import Footer from "@/_components/footers/Footer";
 
 const navItems = NAVDATA;
 
@@ -46,14 +45,7 @@ function Header() {
     <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <FiX /> : <FiMenu />}</button>
   </div><motion.nav className="mobile-menu" initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: .25 }} aria-label="Mobile navigation">{navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}<FiArrowUpRight /></a>)}<a href="/#contact" onClick={() => setOpen(false)}>Start a project <FiArrowUpRight /></a></motion.nav></header>;
 }
-function Footer() {
-  return <footer className="footer"><div className="footer-main">
-    <div className="footer-brand"><Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={188} height={88} /><p>We push the boundaries of engineering, creating practical solutions that contribute to a stronger industrial future.</p></div>
-    <div className="footer-column"><h4>SOLUTIONS</h4><a href="/solutions/steel-and-industrial-fabrication">Steel & Industrial Fabrication</a><a href="/solutions/heavy-engineering">Heavy Engineering</a><a href="/solutions/agricultural-engineering">Agricultural Engineering</a><a href="/solutions/product-design-and-rapid-rd">Product Design & Rapid R&D</a><a href="/solutions/smart-technology-and-podiums">Smart Technology & Podiums</a><a href="/#site">Site Commissioning & Support</a></div>
-    <div className="footer-column"><h4>COMPANY</h4><a href="/who-we-are">Who we are</a><a href="/who-we-are#leadership">Founder</a><a href="/#news">News</a><a href="/#contact">Contact & RFQ</a></div>
-    <div className="footer-column contact-column"><h4>GET IN TOUCH</h4><p><FiMapPin /> 2 Park Road, Suburbs,<br />Bulawayo, Zimbabwe</p><a href="tel:+263292332117"><FiPhone /> +263 292 332117</a><a href="tel:+263779831688"><FiPhone /> +263 779 831 688</a><a href="mailto:info@charmteq.com"><FiMail /> info@charmteq.com</a></div>
-  </div><div className="footer-legal"><span>© 2026 CHARMTEQ Engineering. All rights reserved.</span><span>2 Park Road, Suburbs, Bulawayo, Zimbabwe</span><a href="https://hakili.co.zw/" target="_blank" rel="noreferrer">MADE BY HAKILI <FiArrowUpRight /></a></div></footer>;
-}
+
 
 
 
@@ -93,5 +85,7 @@ export default function SmartTechnologyPage() {
       <section className="products-section" aria-label="Smart technology services">{services.map((item, i) => <article className={`product-row ${i % 2 ? "product-row-flip" : ""}`} key={item.id}><Reveal className="product-copy"><div className="product-meta"><span>{item.id} / 04</span><span>SMART TECHNOLOGY & PODIUMS</span></div><h2>{item.title}</h2><p>{item.desc}</p><a className="product-link" href="/#contact">Learn more <span><FiArrowRight /></span></a></Reveal><Reveal className="product-image" delay={.1}><SmartVisual type={item.type} label={item.title} code={item.code} /></Reveal></article>)}</section>
       <section className="related-section"><div className="fab-wrap"><div className="related-heading"><Reveal><p className="fab-kicker">EXPLORE OUR EXPERTISE</p><h2>More solutions<span>.</span></h2></Reveal><div className="related-controls"><button aria-label="Previous solutions" onClick={() => setSlide((slide - 1 + related.length) % related.length)}><FiChevronLeft /></button><button aria-label="Next solutions" onClick={() => setSlide((slide + 1) % related.length)}><FiChevronRight /></button></div></div><div className="related-grid">{visible.map((item, i) => <Reveal className="related-card" delay={i * .06} key={item.type}><a href={item.href}><SmartVisual type={item.type} label={item.title} code="RELATED SOLUTION" /><div className="related-card-copy"><h3>{item.title}</h3><p>{item.desc}</p><span>EXPLORE <FiArrowUpRight /></span></div></a></Reveal>)}</div></div></section>
       <section className="fab-contact-band"><div className="fab-wrap fab-contact-inner"><div><p className="fab-kicker">UPGRADE YOUR PRESENTATION SPACE</p><h2>Make every<br /><span>connection count.</span></h2><p>Talk to our team about a custom podium, integrated AV system or smart workspace designed around the way you work.</p></div><a className="fab-button" href="/#contact">START A PROJECT <FiArrowUpRight /></a></div></section>
-    </main><Footer /></>;
+    </main>
+    <Footer />
+  </>;
 }

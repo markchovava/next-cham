@@ -3,9 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import "./site-commissioning.css";
-import "../steel-and-industrial-fabrication/fabrication.css";
-import "../smart-technology-and-podiums/smart-technology.css";
 import {
   FiArrowUpRight, FiMenu, FiX, FiMapPin, FiPhone, FiMail,
   FiChevronLeft, FiChevronRight,

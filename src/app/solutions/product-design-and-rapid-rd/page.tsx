@@ -7,8 +7,6 @@ import {
   FiArrowUpRight, FiArrowRight, FiMenu, FiX,
   FiMapPin, FiPhone, FiMail, FiChevronLeft, FiChevronRight,
 } from "react-icons/fi";
-import "../steel-and-industrial-fabrication/fabrication.css";
-import "./product-design.css";
 import { NAVDATA } from "@/_data/NAVDATA";
 
 const navItems = NAVDATA;

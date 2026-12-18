@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import "./who-we-are.css";
 import { FiArrowUpRight, FiMenu, FiX, FiMapPin, FiPhone, FiMail } from "react-icons/fi";
 import { NAVDATA } from "@/_data/NAVDATA";
+import { DIRECTORSDATA } from "@/_data/DIRECTORSDATA";
 
 const navItems = NAVDATA;
 
@@ -16,13 +16,7 @@ const values = [
   ["04", "Customer Satisfaction", "Providing exceptional services, timely delivery, and professional after-sales support."],
 ];
 
-const directors = [
-  { name: "Mr Davison L. Munzverengi", role: "Board — Chairman", initials: "DM", tone: "warm" },
-  { name: "Dr Joshua Maponga", role: "Director — Research, Technology & Innovation", initials: "JM", tone: "earth" },
-  { name: "Ms Rudo C. Mhokore", role: "Director — Commercialization & Investments", initials: "RM", tone: "rose" },
-  { name: "Mr. Simbarashe Shonhiwa", role: "Director — Institutional Affairs & Governance", initials: "SS", tone: "blue" },
-  { name: "Mr. Munyaradzi D. Muzenda", role: "Director — Marketing, Programs & Partnerships", initials: "MM", tone: "stone" },
-];
+const directors = DIRECTORSDATA;
 
 function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
@@ -113,6 +107,7 @@ export default function WhoWeArePage() {
 
       <section className="partner-section"><div className="section-wrap partner-grid"><Reveal><p className="about-kicker">LET’S BUILD SOMETHING MEANINGFUL</p><h2>Partner with us<span>.</span></h2><p>Explore how we can solve your engineering and manufacturing challenges.</p><a className="partner-button" href="/#contact">START A CONVERSATION <FiArrowUpRight /></a></Reveal><Reveal delay={.12}><div className="partner-image"><div className="partner-image-grid" /><div className="partner-building"><span>CHARMTEQ</span><small>ENGINEERING / ZIMBABWE</small></div><p>OUR HOME IN BULAWAYO</p></div></Reveal></div></section>
     </main>
+
     <Footer />
   </>;
 }

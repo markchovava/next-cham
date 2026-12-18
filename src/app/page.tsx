@@ -147,15 +147,8 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="footer-main">
-          <div className="footer-brand"><Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={188} height={88} /><p>Engineering, innovation and technology for a stronger industrial future.</p></div>
-          <div className="footer-column"><h4>CAPABILITIES</h4>{services.map(s => <a key={s.no} href={`#${["fabrication", "heavy", "agri", "design", "smart", "site"][Number(s.no) - 1]}`}>{s.title}</a>)}</div>
-          <div className="footer-column"><h4>EXPLORE</h4><a href="#mission">Who we are</a><a href="#solutions">Our solutions</a><a href="#contact">Contact & RFQ</a></div>
-          <div className="footer-column contact-column"><h4>GET IN TOUCH</h4><p><FiMapPin /> 2 Park Road, Suburbs,<br />Bulawayo, Zimbabwe</p><a href="tel:+263292332117"><FiPhone /> +263 292 332117</a><a href="tel:+263779831688"><FiPhone /> +263 779 831 688</a><a href="mailto:info@charmteq.com"><FiMail /> info@charmteq.com</a></div>
-        </div>
-        <div className="footer-legal"><span>© 2026 CHARMTEQ Engineering. All rights reserved.</span><span>CREATIVITY IN WHAT WE SPEAK.</span><a href="https://hakili.co.zw/" target="_blank" rel="noreferrer">MADE BY HAKILI <FiArrowUpRight /></a></div>
-      </footer>
+
+
     </>
   );
 }

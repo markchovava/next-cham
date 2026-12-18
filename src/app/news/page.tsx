@@ -1,21 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { motion } from "motion/react";
 import {
   FiArrowUpRight,
-  FiMenu,
-  FiX,
-  FiMapPin,
-  FiPhone,
-  FiMail,
 } from "react-icons/fi";
-import { NAVDATA } from "@/_data/NAVDATA";
 import Reveal from "@/_components/effects/Reveal";
-import "./news.css";
+import Header from "@/_components/headers/Header";
 
-const navItems = NAVDATA;
 
 const articles = [
   {
@@ -114,132 +104,6 @@ function ProjectVisual({
   );
 }
 
-function Header() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="nav-shell">
-        <a href="/" className="brand" aria-label="CHARMTEQ Engineering home">
-          <Image
-            src="/images/logo.jpg"
-            alt="CHARMTEQ Engineering"
-            width={162}
-            height={76}
-            priority
-          />
-        </a>
-
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navItems.map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              className={label === "News" ? "active" : ""}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-
-        <a className="nav-cta" href="/#contact">
-          Start a project <FiArrowUpRight />
-        </a>
-
-        <button
-          className="menu-toggle"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <FiX /> : <FiMenu />}
-        </button>
-      </div>
-
-      <motion.nav
-        className="mobile-menu"
-        initial={false}
-        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-        transition={{ duration: 0.25 }}
-        aria-label="Mobile navigation"
-      >
-        {navItems.map(([label, href]) => (
-          <a key={label} href={href} onClick={() => setOpen(false)}>
-            {label}<FiArrowUpRight />
-          </a>
-        ))}
-        <a href="/#contact" onClick={() => setOpen(false)}>
-          Start a project <FiArrowUpRight />
-        </a>
-      </motion.nav>
-    </header>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="footer">
-      <div className="footer-main">
-        <div className="footer-brand">
-          <Image
-            src="/images/logo.jpg"
-            alt="CHARMTEQ Engineering"
-            width={188}
-            height={88}
-          />
-          <p>
-            We push the boundaries of engineering, making decarbonisation for
-            the hardest-to-abate sectors a reality. From agri technology to
-            mining, our groundbreaking electric mill and software technology
-            delivers a better bottom line.
-          </p>
-        </div>
-
-        <div className="footer-column">
-          <h4>SOLUTIONS</h4>
-          <a href="/solutions/steel-and-industrial-fabrication">Steel &amp; Industrial Fabrication</a>
-          <a href="/solutions/heavy-engineering">Heavy Engineering</a>
-          <a href="/solutions/agricultural-engineering">Agricultural Engineering</a>
-          <a href="/solutions/product-design-and-rapid-rd">Product Design &amp; Rapid R&amp;D</a>
-          <a href="/solutions/smart-technology-and-podiums">Smart Technology &amp; Podiums</a>
-          <a href="/#site">Site Commissioning &amp; Support</a>
-        </div>
-
-        <div className="footer-column">
-          <h4>COMPANY</h4>
-          <a href="/who-we-are">Who we are</a>
-          <a href="/who-we-are#leadership">Founder</a>
-          <a href="/news">News</a>
-          <a href="/#contact">Contact &amp; RFQ</a>
-        </div>
-
-        <div className="footer-column contact-column">
-          <h4>GET IN TOUCH</h4>
-          <p><FiMapPin /> 2 Park Road, Suburbs,<br />Bulawayo, Zimbabwe</p>
-          <a href="tel:+263292332117"><FiPhone /> +263 292 332117</a>
-          <a href="tel:+263779831688"><FiPhone /> +263 779 831 688</a>
-          <a href="mailto:info@charmteq.com"><FiMail /> info@charmteq.com</a>
-        </div>
-      </div>
-
-      <div className="footer-legal">
-        <span>© 2026 CHARMTEQ Engineering. All rights reserved.</span>
-        <span>2 Park Road, Suburbs, Bulawayo, Zimbabwe</span>
-        <a href="https://hakili.co.zw/" target="_blank" rel="noreferrer">
-          MADE BY HAKILI <FiArrowUpRight />
-        </a>
-      </div>
-    </footer>
-  );
-}
 
 export default function NewsPage() {
   return (
@@ -298,7 +162,7 @@ export default function NewsPage() {
         </section>
       </main>
 
-      <Footer />
+
     </>
   );
 }

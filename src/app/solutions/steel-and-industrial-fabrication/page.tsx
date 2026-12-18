@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowUpRight, FiArrowRight, FiMenu, FiX, FiMapPin, FiPhone, FiMail, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import "./fabrication.css";
 import { NAVDATA } from "@/_data/NAVDATA";
+import Footer from "@/_components/footers/Footer";
 
 
 const navItems = NAVDATA;
@@ -59,17 +59,7 @@ function Header() {
   </header>;
 }
 
-function Footer() {
-  return <footer className="footer">
-    <div className="footer-main">
-      <div className="footer-brand"><Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={188} height={88} /><p>We push the boundaries of engineering, creating practical solutions that contribute to a stronger industrial future.</p></div>
-      <div className="footer-column"><h4>SOLUTIONS</h4><a href="/solutions/steel-and-industrial-fabrication">Steel & Industrial Fabrication</a><a href="/solutions/heavy-engineering">Heavy Engineering</a><a href="/solutions/agricultural-engineering">Agricultural Engineering</a><a href="/solutions/product-design-and-rapid-rd">Product Design & Rapid R&D</a><a href="/solutions/smart-technology-and-podiums">Smart Technology & Podiums</a><a href="/#site">Site Commissioning & Support</a></div>
-      <div className="footer-column"><h4>COMPANY</h4><a href="/who-we-are">Who we are</a><a href="/who-we-are#leadership">Founder</a><a href="/#contact">News</a><a href="/#contact">Contact & RFQ</a></div>
-      <div className="footer-column contact-column"><h4>GET IN TOUCH</h4><p><FiMapPin /> 2 Park Road, Suburbs,<br />Bulawayo, Zimbabwe</p><a href="tel:+263292332117"><FiPhone /> +263 292 332117</a><a href="tel:+263779831688"><FiPhone /> +263 779 831 688</a><a href="mailto:info@charmteq.com"><FiMail /> info@charmteq.com</a></div>
-    </div>
-    <div className="footer-legal"><span>© 2026 CHARMTEQ Engineering. All rights reserved.</span><span>2 Park Road, Suburbs, Bulawayo, Zimbabwe</span><a href="https://hakili.co.zw/" target="_blank" rel="noreferrer">MADE BY HAKILI <FiArrowUpRight /></a></div>
-  </footer>;
-}
+
 
 function ProjectVisual({ type, label, code }: { type: string; label: string; code: string }) {
   return <div className={`fabrication-visual visual-${type}`} role="img" aria-label={`${label} project image placeholder`}>
@@ -101,6 +91,7 @@ export default function FabricationPage() {
 
       <section className="fab-contact-band"><div className="fab-wrap fab-contact-inner"><div><p className="fab-kicker">HAVE A REQUIREMENT?</p><h2>Let’s build<br /><span>what you need.</span></h2><p>Talk to our team about a custom fabrication project, a production run or an industrial solution built around your operation.</p></div><a className="fab-button" href="/#contact">START A PROJECT <FiArrowUpRight /></a></div></section>
     </main>
+
     <Footer />
   </>;
 }
