@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import "./site-commissioning.css";
+import "../steel-and-industrial-fabrication/fabrication.css";
+import "../smart-technology-and-podiums/smart-technology.css";
 import {
   FiArrowUpRight, FiMenu, FiX, FiMapPin, FiPhone, FiMail,
   FiChevronLeft, FiChevronRight,
@@ -78,6 +80,28 @@ function Reveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+function SmartVisual({ type, label, code }: { type: string; label: string; code: string }) {
+  return (
+    <div className={`fabrication-visual smart-visual smart-${type}`} role="img" aria-label={`${label} image placeholder`}>
+      <div className="smart-scene">
+        <div className="smart-panel">
+          <span className="smart-screen"><i /><i /><i /><b>CHARMTEQ</b><small>ENGINEERING SYSTEMS</small></span>
+          <span className="smart-side" />
+          <span className="smart-base" />
+        </div>
+        <span className="smart-light light-a" />
+        <span className="smart-light light-b" />
+      </div>
+      <div className="visual-caption">
+        <span>CHARMTEQ / SITE SERVICES</span>
+        <strong>{label}</strong>
+        <small>IMAGE PLACEHOLDER · {code}</small>
+      </div>
+      <span className="visual-corner">SS—{type.slice(0, 2).toUpperCase()}</span>
+    </div>
   );
 }
 
@@ -192,12 +216,10 @@ export default function SiteCommissioningPage() {
             <h1>Site Commissioning <span>&</span><br />Support<span>.</span></h1>
           </Reveal>
           <Reveal delay={0.12} className="support-hero-image">
-            <Image
-              src="/images/site-support.jpg"
-              alt="CHARMTEQ engineers carrying out on-site equipment rigging and commissioning"
-              fill
-              priority
-              sizes="(max-width: 800px) 100vw, 84vw"
+            <SmartVisual
+              type="hero"
+              label="On-site commissioning & engineering support"
+              code="RIGGING · ALIGNMENT · INSTALLATION"
             />
           </Reveal>
         </section>
@@ -246,7 +268,11 @@ export default function SiteCommissioningPage() {
                   </a>
                 </Reveal>
                 <Reveal className="support-service-image" delay={0.1}>
-                  <Image src={service.image} alt={service.alt} fill sizes="(max-width: 700px) 100vw, 48vw" />
+                  <SmartVisual
+                    type={["podium", "touch", "audio", "motor"][index]}
+                    label={service.title}
+                    code={["RIGGING · ALIGNMENT", "ELECTRICAL · CALIBRATION", "BREAKDOWN · REPAIR", "SCHEDULED · RELIABILITY"][index]}
+                  />
                 </Reveal>
               </div>
             </article>
@@ -267,7 +293,11 @@ export default function SiteCommissioningPage() {
                 <li className="support-solution-card" key={solution.title}>
                   <a href={solution.href}>
                     <div className="support-solution-image">
-                      <Image src={solution.image} alt={solution.title} fill sizes="(max-width: 700px) 65vw, 22vw" />
+                      <SmartVisual
+                        type="podium"
+                        label={solution.title}
+                        code="RELATED ENGINEERING SOLUTION"
+                      />
                     </div>
                     <h3>{solution.title}</h3>
                   </a>

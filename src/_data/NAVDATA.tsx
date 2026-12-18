@@ -8,5 +8,5 @@ export const NAVDATA = [
     ["Smart Tech", "/solutions/smart-technology-and-podiums"],
     ["Site Support", "/solutions/site-commissioning-and-support"],
     ["News", "/news"],
-    ["Contact", "/#contact"],
+    ["Contact", "/contact"],
 ];

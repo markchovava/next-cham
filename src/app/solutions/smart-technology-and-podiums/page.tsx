@@ -7,6 +7,8 @@ import { FiArrowUpRight, FiArrowRight, FiMenu, FiX, FiMapPin, FiPhone, FiMail, F
 import "../steel-and-industrial-fabrication/fabrication.css";
 import "./smart-technology.css";
 import { NAVDATA } from "@/_data/NAVDATA";
+import Reveal from "@/_components/effects/Reveal";
+import SmartVisual from "@/_components/effects/SmartVisual";
 
 const navItems = NAVDATA;
 
@@ -31,10 +33,8 @@ const related = [
   { title: "Site Commissioning & Support", href: "/#site", type: "site", desc: "Installation, commissioning and ongoing support." },
 ];
 
-function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const reduce = useReducedMotion();
-  return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
-}
+
+
 function Header() {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
   useEffect(() => { const update = () => setScrolled(window.scrollY > 20); window.addEventListener("scroll", update, { passive: true }); update(); return () => window.removeEventListener("scroll", update); }, []);
@@ -54,22 +54,41 @@ function Footer() {
     <div className="footer-column contact-column"><h4>GET IN TOUCH</h4><p><FiMapPin /> 2 Park Road, Suburbs,<br />Bulawayo, Zimbabwe</p><a href="tel:+263292332117"><FiPhone /> +263 292 332117</a><a href="tel:+263779831688"><FiPhone /> +263 779 831 688</a><a href="mailto:info@charmteq.com"><FiMail /> info@charmteq.com</a></div>
   </div><div className="footer-legal"><span>© 2026 CHARMTEQ Engineering. All rights reserved.</span><span>2 Park Road, Suburbs, Bulawayo, Zimbabwe</span><a href="https://hakili.co.zw/" target="_blank" rel="noreferrer">MADE BY HAKILI <FiArrowUpRight /></a></div></footer>;
 }
-function SmartVisual({ type, label, code }: { type: string; label: string; code: string }) {
-  return <div className={`fabrication-visual smart-visual smart-${type}`} role="img" aria-label={`${label} image placeholder`}>
-    <div className="smart-scene"><div className="smart-panel"><span className="smart-screen"><i /><i /><i /><b>CHARMTEQ</b><small>CONTROL INTERFACE</small></span><span className="smart-side" /><span className="smart-base" /></div><span className="smart-light light-a" /><span className="smart-light light-b" /></div>
-    <div className="visual-caption"><span>CHARMTEQ / SMART SYSTEMS</span><strong>{label}</strong><small>IMAGE PLACEHOLDER · {code}</small></div><span className="visual-corner">ST—{type.slice(0, 2).toUpperCase()}</span>
-  </div>;
-}
+
+
+
+
 export default function SmartTechnologyPage() {
   const [slide, setSlide] = useState(0); const visible = [0, 1, 2, 3].map((offset) => related[(slide + offset) % related.length]);
   return <>
     <Header />
     <main className="fabrication-page smart-page">
       <section className="fab-hero fab-wrap"><div className="fab-breadcrumb"><a href="/">HOME</a><span>/</span><span>SOLUTIONS</span><span>/</span><span>SMART TECHNOLOGY & PODIUMS</span></div>
-        <Reveal><p className="fab-eyebrow"><i /> CONNECTED SPACES / INTELLIGENT SYSTEMS</p><h1>Smart Technology &amp;<br /> Podiums<span>.</span></h1></Reveal>
-        <Reveal delay={.12}><SmartVisual type="hero" label="Integrated smart podium system" code="TOUCH DISPLAYS · AUDIO · MOTORIZED CONTROL" /></Reveal>
+        <Reveal>
+          <p className="fab-eyebrow">
+            <i />
+            CONNECTED SPACES / INTELLIGENT SYSTEMS</p><h1>Smart Technology &amp;<br /> Podiums<span>.
+            </span></h1>
+        </Reveal>
+        <Reveal delay={.12}>
+          <SmartVisual
+            type="hero"
+            label="Integrated smart podium system"
+            code="TOUCH DISPLAYS · AUDIO · MOTORIZED CONTROL" />
+        </Reveal>
       </section>
-      <section className="fab-overview"><div className="fab-wrap fab-overview-grid"><Reveal><p className="fab-kicker">OVERVIEW</p></Reveal><div><Reveal><h2>Interactive displays, acoustics DSPs, motorized height adjustment, and custom luxury hardwood finishes integrated into presidential podiums.</h2></Reveal><Reveal delay={.1} className="fab-overview-copy"><p>Purpose-built smart presentation environments for boardrooms, conference spaces, institutions and executive settings. CHARMTEQ brings together intuitive touch control, professional audio routing, dependable power systems and carefully finished furniture into one cohesive solution.</p></Reveal></div></div></section>
+      <section className="fab-overview"><div className="fab-wrap fab-overview-grid">
+        <Reveal>
+          <p className="fab-kicker">
+            OVERVIEW
+          </p>
+        </Reveal>
+        <div>
+          <Reveal>
+            <h2>
+              Interactive displays, acoustics DSPs, motorized height adjustment,
+              and custom luxury hardwood finishes integrated into presidential podiums.
+            </h2></Reveal><Reveal delay={.1} className="fab-overview-copy"><p>Purpose-built smart presentation environments for boardrooms, conference spaces, institutions and executive settings. CHARMTEQ brings together intuitive touch control, professional audio routing, dependable power systems and carefully finished furniture into one cohesive solution.</p></Reveal></div></div></section>
       <section className="capabilities-section fab-wrap"><Reveal><p className="fab-kicker">CAPABILITIES</p><h2>What this covers<span>.</span></h2></Reveal><div className="capabilities-grid">{capabilities.map(([no, title, desc], i) => <Reveal className="capability-card" delay={i * .07} key={no}><span>{no}</span><h3>{title}</h3><p>{desc}</p></Reveal>)}</div></section>
       <section className="products-section" aria-label="Smart technology services">{services.map((item, i) => <article className={`product-row ${i % 2 ? "product-row-flip" : ""}`} key={item.id}><Reveal className="product-copy"><div className="product-meta"><span>{item.id} / 04</span><span>SMART TECHNOLOGY & PODIUMS</span></div><h2>{item.title}</h2><p>{item.desc}</p><a className="product-link" href="/#contact">Learn more <span><FiArrowRight /></span></a></Reveal><Reveal className="product-image" delay={.1}><SmartVisual type={item.type} label={item.title} code={item.code} /></Reveal></article>)}</section>
       <section className="related-section"><div className="fab-wrap"><div className="related-heading"><Reveal><p className="fab-kicker">EXPLORE OUR EXPERTISE</p><h2>More solutions<span>.</span></h2></Reveal><div className="related-controls"><button aria-label="Previous solutions" onClick={() => setSlide((slide - 1 + related.length) % related.length)}><FiChevronLeft /></button><button aria-label="Next solutions" onClick={() => setSlide((slide + 1) % related.length)}><FiChevronRight /></button></div></div><div className="related-grid">{visible.map((item, i) => <Reveal className="related-card" delay={i * .06} key={item.type}><a href={item.href}><SmartVisual type={item.type} label={item.title} code="RELATED SOLUTION" /><div className="related-card-copy"><h3>{item.title}</h3><p>{item.desc}</p><span>EXPLORE <FiArrowUpRight /></span></div></a></Reveal>)}</div></div></section>
