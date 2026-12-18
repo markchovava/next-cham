@@ -49,7 +49,6 @@ export default function HeavyEngineeringPage() {
       <section className="fab-contact-band"><div className="fab-wrap fab-contact-inner"><div><p className="fab-kicker">HAVE A REQUIREMENT?</p><h2>Let’s engineer<br /><span>the heavy work.</span></h2><p>Talk to our team about a mining, municipal or industrial engineering requirement. We’ll help shape a durable solution around your operation.</p></div><a className="fab-button" href="/#contact">START A PROJECT <FiArrowUpRight /></a></div></section>
     </main>
 
-    <Footer />
 
   </>;
 }

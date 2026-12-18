@@ -23,6 +23,10 @@ html {
     scroll-padding-top: 90px;
 }
 
+.active {
+    color: var(--green);
+}
+
 body {
     margin: 0;
     background: var(--bg);

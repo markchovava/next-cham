@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import Logo from "../logos/Logo";
 
 
 export default function Header() {
@@ -21,12 +22,16 @@ export default function Header() {
     return (
         <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
             <div className="nav-shell">
-                <a href="/" className="brand" aria-label="CHARMTEQ Engineering home">
-                    <Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={162} height={76} priority />
-                </a>
+
+                <Logo />
                 <nav className="desktop-nav" aria-label="Main navigation">
                     {NAVDATA.map(([label, href]) => (
-                        <a key={label} href={href} className={label === "Contact" ? "active" : ""}>{label}</a>
+                        <a
+                            key={label}
+                            href={href}
+                            className={label === "Contact" ? "active" : ""}>
+                            {label}
+                        </a>
                     ))}
                 </nav>
                 <a className="nav-cta" href="/#contact">Start a project <FiArrowUpRight /></a>
