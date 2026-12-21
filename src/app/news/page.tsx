@@ -5,70 +5,10 @@ import {
 } from "react-icons/fi";
 import Reveal from "@/_components/effects/Reveal";
 import Header from "@/_components/headers/Header";
+import { NEWSDATA } from "@/_data/NEWSDATA";
 
 
-const articles = [
-  {
-    slug: "clean-tech-electric-mill",
-    category: "TECHNOLOGY",
-    readTime: "4 MIN READ",
-    title: "CHARMTEQ Pioneers New Clean Tech Electric Mill for Mining Sector",
-    date: "12 January 2026",
-    visualType: "heavy",
-    visualLabel: "Clean tech electric mill",
-    visualCode: "MINING / ELECTRIC MILL",
-  },
-  {
-    slug: "cnc-profiling-steel-fabrication-bulawayo",
-    category: "PROJECTS",
-    readTime: "3 MIN READ",
-    title: "Advanced CNC Profiling and Steel Fabrication Capacities Expand in Bulawayo",
-    date: "20 January 2026",
-    visualType: "frames",
-    visualLabel: "CNC profiling & steel fabrication",
-    visualCode: "CNC / STEEL FABRICATION",
-  },
-  {
-    slug: "sustainable-agricultural-water-systems",
-    category: "COMPANY",
-    readTime: "5 MIN READ",
-    title: "Sustainable Agricultural Water Systems Deployed in National Farming Schemes",
-    date: "03 February 2026",
-    visualType: "agri",
-    visualLabel: "Agricultural water systems",
-    visualCode: "AGRI / WATER SYSTEMS",
-  },
-  {
-    slug: "3d-cad-modeling-fea-rd-process",
-    category: "TECHNOLOGY",
-    readTime: "4 MIN READ",
-    title: "Iterative 3D CAD Modeling & FEA: The Core of Our Rapid R&D Process",
-    date: "15 February 2026",
-    visualType: "design",
-    visualLabel: "3D CAD modelling & FEA",
-    visualCode: "PRODUCT DESIGN / R&D",
-  },
-  {
-    slug: "smart-presidential-podium-presentation",
-    category: "PROJECTS",
-    readTime: "6 MIN READ",
-    title: "CHARMTEQ Presents Smart Presidential Podium to His Excellency President Mnangagwa",
-    date: "26 February 2026",
-    visualType: "smart",
-    visualLabel: "Smart presidential podium",
-    visualCode: "SMART TECHNOLOGY / PODIUM",
-  },
-  {
-    slug: "on-site-rigging-alignment-commissioning",
-    category: "COMPANY",
-    readTime: "3 MIN READ",
-    title: "On-Site Rigging, Alignment, and Commissioning: Our Commitment to Excellence",
-    date: "05 March 2026",
-    visualType: "site",
-    visualLabel: "On-site rigging & commissioning",
-    visualCode: "SITE SUPPORT / COMMISSIONING",
-  },
-];
+const articles = NEWSDATA
 
 
 function ProjectVisual({
@@ -105,7 +45,7 @@ function ProjectVisual({
 }
 
 
-export default function NewsPage() {
+export default function Page() {
   return (
     <>
       <Header />

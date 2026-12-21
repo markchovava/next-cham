@@ -23,20 +23,51 @@ const related = AGRI_RELATEDDATA;
 
 
 function ProjectVisual({ type, label, code }: { type: string; label: string; code: string }) {
-  return <div className={`fabrication-visual agri-visual visual-${type}`} role="img" aria-label={`${label} image placeholder`}>
-    <div className="visual-grid" /><div className="visual-frame frame-a" /><div className="visual-frame frame-b" /><div className="visual-beam" /><div className="visual-glow" />
-    <div className="visual-caption"><span>CHARMTEQ / PROJECT VISUAL</span><strong>{label}</strong><small>PHOTOGRAPH PLACEHOLDER · {code}</small></div><span className="visual-corner">CQ—{type.slice(0, 2).toUpperCase()}</span>
-  </div>;
+  return (
+    <div
+      className={`fabrication-visual agri-visual visual-${type}`}
+      role="img"
+      aria-label={`${label} image placeholder`}>
+      <div
+        className="visual-grid" />
+      <div className="visual-frame frame-a" />
+      <div className="visual-frame frame-b" />
+      <div className="visual-beam" />
+      <div className="visual-glow" />
+      <div className="visual-caption">
+        <span>CHARMTEQ / PROJECT VISUAL</span>
+        <strong>{label}</strong>
+        <small>PHOTOGRAPH PLACEHOLDER · {code}</small>
+      </div>
+      <span className="visual-corner">
+        CQ—{type.slice(0, 2).toUpperCase()}
+      </span>
+    </div>
+  );
 }
-export default function AgriculturalEngineeringPage() {
+
+
+export default function Page() {
   const [slide, setSlide] = useState(0);
   const visible = [0, 1, 2].map(offset => related[(slide + offset) % related.length]);
   return <>
     <Header />
     <main className="fabrication-page agricultural-page">
       <section className="fab-hero fab-wrap"><div className="fab-breadcrumb"><a href="/">HOME</a><span>/</span><span>SOLUTIONS</span><span>/</span><span>AGRICULTURAL ENGINEERING</span></div>
-        <Reveal><p className="fab-eyebrow"><i /> ENGINEERED FOR AFRICA</p><h1>Agricultural Engineering<span>.</span></h1></Reveal>
-        <Reveal delay={.12}><ProjectVisual type="hero-agri" label="Agricultural engineering / mobile pumping" code="WATER HANDLING · PUMPING · FARM EQUIPMENT" /></Reveal>
+        <Reveal>
+          <p className="fab-eyebrow">
+            <i />
+            ENGINEERED FOR AFRICA
+          </p>
+          <h1>Agricultural Engineering
+            <span>.</span>
+          </h1>
+        </Reveal>
+        <Reveal delay={.12}>
+          <ProjectVisual
+            type="hero-agri"
+            label="Agricultural engineering / mobile pumping" code="WATER HANDLING · PUMPING · FARM EQUIPMENT" />
+        </Reveal>
       </section>
       <section className="fab-overview"><div className="fab-wrap fab-overview-grid"><Reveal><p className="fab-kicker">OVERVIEW</p></Reveal><div><Reveal><h2>Water handling, pumping solutions, trailers, and practical machinery built specifically to withstand rugged African farming environments.</h2></Reveal><Reveal delay={.1} className="fab-overview-copy"><p>Engineered specifically for African farm conditions. We build water handling systems, high-volume irrigation pumping trailers, crop haulage trailers, and custom farm implements.</p></Reveal></div></div></section>
       <section className="capabilities-section fab-wrap"><Reveal><p className="fab-kicker">CAPABILITIES</p><h2>What this covers<span>.</span></h2></Reveal><div className="capabilities-grid">{capabilities.map(([no, title, desc], i) => <Reveal className="capability-card" delay={i * .07} key={no}><span>{no}</span><h3>{title}</h3><p>{desc}</p></Reveal>)}</div></section>

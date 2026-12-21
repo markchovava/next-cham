@@ -26,7 +26,7 @@ function ProjectVisual({ type, label, code }: { type: string; label: string; cod
   </div>;
 }
 
-export default function HeavyEngineeringPage() {
+export default function Page() {
   const [slide, setSlide] = useState(0);
   const visible = [0, 1, 2].map(offset => related[(slide + offset) % related.length]);
   return <>

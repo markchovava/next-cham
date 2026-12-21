@@ -1,14 +1,18 @@
 "use client";
 
 import { NAVDATA } from "@/_data/NAVDATA";
-import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 import Logo from "../logos/Logo";
+import Link from "next/link";
+
+
 
 
 export default function Header() {
+    const pathname = usePathname();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
@@ -22,22 +26,25 @@ export default function Header() {
     return (
         <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
             <div className="nav-shell">
-
                 <Logo />
-                <nav className="desktop-nav" aria-label="Main navigation">
+                <nav className="desktop-nav text-xs" aria-label="Main navigation">
                     {NAVDATA.map(([label, href]) => (
-                        <a
-                            key={label}
+                        <Link
+                            key={href}
                             href={href}
-                            className={label === "Contact" ? "active" : ""}>
+                            className={pathname === href ? "active" : ""}
+                        >
                             {label}
-                        </a>
+                        </Link>
                     ))}
                 </nav>
-                <a className="nav-cta" href="/#contact">Start a project <FiArrowUpRight /></a>
+                <Link className="nav-cta" href="/#contact">
+                    Start a project <FiArrowUpRight />
+                </Link>
                 <button
+                    type="button"
                     className="menu-toggle"
-                    onClick={() => setOpen(!open)}
+                    onClick={() => setOpen((prev) => !prev)}
                     aria-label={open ? "Close menu" : "Open menu"}
                     aria-expanded={open}
                 >
@@ -45,16 +52,28 @@ export default function Header() {
                 </button>
             </div>
             <motion.nav
-                className="mobile-menu"
+                className="mobile-menu overflow-hidden"
                 initial={false}
-                animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+                animate={{
+                    height: open ? "auto" : 0,
+                    opacity: open ? 1 : 0,
+                }}
                 transition={{ duration: 0.25 }}
                 aria-label="Mobile navigation"
             >
                 {NAVDATA.map(([label, href]) => (
-                    <a key={label} href={href} onClick={() => setOpen(false)}>{label}<FiArrowUpRight /></a>
+                    <Link
+                        key={href}
+                        href={href}
+                        className={pathname === href ? "active" : ""}
+                        onClick={() => setOpen(false)}
+                    >
+                        {label} <FiArrowUpRight />
+                    </Link>
                 ))}
-                <a href="/#contact" onClick={() => setOpen(false)}>Start a project <FiArrowUpRight /></a>
+                <Link href="/#contact" onClick={() => setOpen(false)}>
+                    Start a project <FiArrowUpRight />
+                </Link>
             </motion.nav>
         </header>
     );

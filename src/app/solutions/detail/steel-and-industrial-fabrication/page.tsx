@@ -1,14 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { FiArrowUpRight, FiArrowRight, FiMenu, FiX, FiMapPin, FiPhone, FiMail, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { NAVDATA } from "@/_data/NAVDATA";
-import Footer from "@/_components/footers/Footer";
+import { useState } from "react";
+import { FiArrowUpRight, FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import Reveal from "@/_components/effects/Reveal";
+import Header from "@/_components/headers/Header";
 
 
-const navItems = NAVDATA;
 
 const capabilities = [
   ["01", "Custom Steel Frames", "Custom structural steel frames, gantries, and industrial platforms."],
@@ -32,33 +29,6 @@ const related = [
   { title: "Site Commissioning & Support", href: "/#site", type: "site", desc: "Installation, commissioning and ongoing support." },
 ];
 
-function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const reduce = useReducedMotion();
-  return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .16 }} transition={{ duration: .7, delay, ease: [0.22, 1, .36, 1] }}>{children}</motion.div>;
-}
-
-function Header() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", update, { passive: true }); update();
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-  return <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-    <div className="nav-shell">
-      <a href="/" className="brand" aria-label="CHARMTEQ Engineering home"><Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={162} height={76} priority /></a>
-      <nav className="desktop-nav" aria-label="Main navigation">{navItems.map(([label, href]) => <a key={label} href={href} className={label === "Fabrication" ? "active" : ""}>{label}</a>)}</nav>
-      <a className="nav-cta" href="/#contact">Start a project <FiArrowUpRight /></a>
-      <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <FiX /> : <FiMenu />}</button>
-    </div>
-    <motion.nav className="mobile-menu" initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: .25 }} aria-label="Mobile navigation">
-      {navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}<FiArrowUpRight /></a>)}
-      <a href="/#contact" onClick={() => setOpen(false)}>Start a project <FiArrowUpRight /></a>
-    </motion.nav>
-  </header>;
-}
-
 
 
 function ProjectVisual({ type, label, code }: { type: string; label: string; code: string }) {
@@ -69,7 +39,7 @@ function ProjectVisual({ type, label, code }: { type: string; label: string; cod
   </div>;
 }
 
-export default function FabricationPage() {
+export default function Page() {
   const [slide, setSlide] = useState(0);
   const visible = [0, 1, 2].map(offset => related[(slide + offset) % related.length]);
   return <>
@@ -92,6 +62,6 @@ export default function FabricationPage() {
       <section className="fab-contact-band"><div className="fab-wrap fab-contact-inner"><div><p className="fab-kicker">HAVE A REQUIREMENT?</p><h2>Let’s build<br /><span>what you need.</span></h2><p>Talk to our team about a custom fabrication project, a production run or an industrial solution built around your operation.</p></div><a className="fab-button" href="/#contact">START A PROJECT <FiArrowUpRight /></a></div></section>
     </main>
 
-    <Footer />
+
   </>;
 }

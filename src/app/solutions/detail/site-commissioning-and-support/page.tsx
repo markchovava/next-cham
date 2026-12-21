@@ -1,15 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import {
-  FiArrowUpRight, FiMenu, FiX, FiMapPin, FiPhone, FiMail,
-  FiChevronLeft, FiChevronRight,
-} from "react-icons/fi";
-import { NAVDATA } from "@/_data/NAVDATA";
 
-const navItems = NAVDATA;
+import { useRef } from "react";
+import {
+  FiArrowUpRight, FiChevronLeft, FiChevronRight,
+} from "react-icons/fi";
+import Header from "@/_components/headers/Header";
+import Reveal from "@/_components/effects/Reveal";
+
+
 
 const capabilities = [
   { title: "Machinery Installation", description: "On-site machinery installation, levelling, and commissioning." },
@@ -57,28 +56,7 @@ const otherSolutions = [
   { title: "Smart Technology & Podiums", image: "/images/smart-podiums.jpg", href: "/solutions/smart-technology-and-podiums" },
 ];
 
-function Reveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+
 
 function SmartVisual({ type, label, code }: { type: string; label: string; code: string }) {
   return (
@@ -102,96 +80,9 @@ function SmartVisual({ type, label, code }: { type: string; label: string; code:
   );
 }
 
-function Header() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
-  }, []);
 
-  return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="nav-shell">
-        <a href="/" className="brand" aria-label="CHARMTEQ Engineering home">
-          <Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={162} height={76} priority />
-        </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navItems.map(([label, href]) => (
-            <a key={label} href={href} className={label === "Site Support" ? "active" : ""}>{label}</a>
-          ))}
-        </nav>
-        <a className="nav-cta" href="/contact">Start a project <FiArrowUpRight /></a>
-        <button
-          className="menu-toggle"
-          onClick={() => setOpen((value) => !value)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <FiX /> : <FiMenu />}
-        </button>
-      </div>
-      <motion.nav
-        className="mobile-menu"
-        initial={false}
-        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-        transition={{ duration: 0.25 }}
-        aria-label="Mobile navigation"
-      >
-        {navItems.map(([label, href]) => (
-          <a key={label} href={href} onClick={() => setOpen(false)}>{label}<FiArrowUpRight /></a>
-        ))}
-        <a href="/contact" onClick={() => setOpen(false)}>Start a project <FiArrowUpRight /></a>
-      </motion.nav>
-    </header>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="footer">
-      <div className="footer-main">
-        <div className="footer-brand">
-          <Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={188} height={88} />
-          <p>We push the boundaries of engineering, creating practical solutions that contribute to a stronger industrial future.</p>
-        </div>
-        <div className="footer-column">
-          <h4>SOLUTIONS</h4>
-          <a href="/solutions/steel-and-industrial-fabrication">Steel & Industrial Fabrication</a>
-          <a href="/solutions/heavy-engineering">Heavy Engineering</a>
-          <a href="/solutions/agricultural-engineering">Agricultural Engineering</a>
-          <a href="/solutions/product-design-and-rapid-rd">Product Design & Rapid R&D</a>
-          <a href="/solutions/smart-technology-and-podiums">Smart Technology & Podiums</a>
-          <a href="/solutions/site-commissioning-and-support">Site Commissioning & Support</a>
-        </div>
-        <div className="footer-column">
-          <h4>COMPANY</h4>
-          <a href="/who-we-are">Who we are</a>
-          <a href="/founder">Founder</a>
-          <a href="/news">News</a>
-          <a href="/contact">Contact & RFQ</a>
-        </div>
-        <div className="footer-column contact-column">
-          <h4>GET IN TOUCH</h4>
-          <p><FiMapPin /> 2 Park Road, Suburbs,<br />Bulawayo, Zimbabwe</p>
-          <a href="tel:+263292332117"><FiPhone /> +263 292 332117</a>
-          <a href="tel:+263779831688"><FiPhone /> +263 779 831 688</a>
-          <a href="mailto:info@charmteq.com"><FiMail /> info@charmteq.com</a>
-        </div>
-      </div>
-      <div className="footer-legal">
-        <span>© 2026 CHARMTEQ Engineering. All rights reserved.</span>
-        <span>2 Park Road, Suburbs, Bulawayo, Zimbabwe</span>
-        <a href="https://hakili.co.zw/" target="_blank" rel="noreferrer">MADE BY HAKILI <FiArrowUpRight /></a>
-      </div>
-    </footer>
-  );
-}
-
-export default function SiteCommissioningPage() {
+export default function Page() {
   const carouselRef = useRef<HTMLUListElement>(null);
 
   const scrollCarousel = (direction: "prev" | "next") => {
@@ -204,7 +95,7 @@ export default function SiteCommissioningPage() {
     <>
       <Header />
       <main className="site-support-page">
-        <section className="support-hero support-wrap">
+        <section className="support-hero fab-wrap">
           <div className="support-breadcrumb">
             <a href="/">HOME</a><span>/</span><span>SITE COMMISSIONING & SUPPORT</span>
           </div>
@@ -222,7 +113,7 @@ export default function SiteCommissioningPage() {
         </section>
 
         <section className="support-overview">
-          <div className="support-wrap support-overview-grid">
+          <div className="fab-wrap support-overview-grid">
             <Reveal><p className="support-kicker">OVERVIEW</p></Reveal>
             <div>
               <Reveal>
@@ -235,7 +126,7 @@ export default function SiteCommissioningPage() {
           </div>
         </section>
 
-        <section className="support-capabilities support-wrap">
+        <section className="support-capabilities fab-wrap">
           <Reveal className="support-section-heading">
             <p className="support-kicker">CAPABILITIES</p>
             <h2>What this covers<span>.</span></h2>
@@ -254,7 +145,7 @@ export default function SiteCommissioningPage() {
         <section className="support-services" aria-label="Site commissioning services">
           {services.map((service, index) => (
             <article className={`support-service ${index % 2 === 1 ? "is-flipped" : ""}`} key={service.title}>
-              <div className="support-wrap support-service-grid">
+              <div className="fab-wrap support-service-grid">
                 <Reveal className="support-service-copy">
                   <p className="support-kicker">0{index + 1} / SITE SUPPORT</p>
                   <h2>{service.title}<span>.</span></h2>
@@ -277,7 +168,7 @@ export default function SiteCommissioningPage() {
         </section>
 
         <section className="support-more">
-          <div className="support-wrap">
+          <div className="fab-wrap">
             <div className="support-more-heading">
               <Reveal><h2>More solutions<span>.</span></h2></Reveal>
               <div className="support-carousel-controls">
@@ -304,7 +195,7 @@ export default function SiteCommissioningPage() {
           </div>
         </section>
       </main>
-      <Footer />
+
     </>
   );
 }

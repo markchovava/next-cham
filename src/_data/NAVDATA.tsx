@@ -1,4 +1,7 @@
-export const NAVDATA = [
+import { NavInterface } from "@/_entity/NavEntity";
+
+
+export const NAVDATA: NavInterface[] = [
     ["Home", "/"],
     ["Who we are", "/who-we-are"],
     ["Fabrication", "/solutions/steel-and-industrial-fabrication"],

@@ -1,19 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { FiArrowUpRight, FiArrowRight, FiMenu, FiX, FiChevronDown, FiMapPin, FiPhone, FiMail } from "react-icons/fi";
-import { NAVDATA } from "@/_data/NAVDATA";
+import { FiArrowUpRight, FiArrowRight, FiChevronDown } from "react-icons/fi";
+import Reveal from "@/_components/effects/Reveal";
+import Header from "@/_components/headers/Header";
+import { SOLUTIONSDATA } from "@/_data/SOLUTIONSDATA";
+import Link from "next/link";
+import SolutionsSection from "@/_components/sections/SolutionsSection";
 
-const services = [
-  { no: "01", title: "Steel & Industrial Fabrication", short: "Fabrication", desc: "Custom structural steelwork, containers, skip bins, trailers, and specialized equipment for industrial operations built to global engineering standards.", tag: "MADE TO PERFORM", visual: "steel" },
-  { no: "02", title: "Heavy Engineering", short: "Heavy engineering", desc: "Large-scale assemblies, municipal equipment, mining-related work, and industrial-grade components engineered for extreme durability.", tag: "BUILT FOR THE TOUGH", visual: "heavy" },
-  { no: "03", title: "Agricultural Engineering", short: "Agricultural", desc: "Water handling, pumping solutions, trailers, and practical machinery built specifically to withstand rugged African farming environments.", tag: "ENGINEERED FOR AFRICA", visual: "agri" },
-  { no: "04", title: "Product Design & Rapid R&D", short: "Product design", desc: "Translating concepts to physical products through finite element analysis, 3D CAD modeling, and rapid physical prototyping.", tag: "IDEAS INTO REALITY", visual: "design" },
-  { no: "05", title: "Smart Technology & Podiums", short: "Smart technology", desc: "Interactive displays, acoustics DSPs, motorized height adjustment, and custom luxury hardwood finishes integrated into presidential podiums.", tag: "INTELLIGENCE INTEGRATED", visual: "smart" },
-  { no: "06", title: "Site Commissioning & Support", short: "Site support", desc: "On-site rigging, mechanical alignment, electrical integration, and preventative maintenance schedules for long-term reliability.", tag: "THERE WHEN IT MATTERS", visual: "site" },
-];
+
+
+const services = SOLUTIONSDATA
 
 const process = [
   ["01", "Specify", "Engineering consultancy and design work to turn a requirement into a buildable specification."],
@@ -22,22 +19,9 @@ const process = [
   ["04", "Support", "Installation, commissioning, repairs, upgrades and systems integration after handover."],
 ];
 
-function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const reduce = useReducedMotion();
-  return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
-}
 
-function ImagePlaceholder({ label, variant, large = false }: { label: string; variant: string; large?: boolean }) {
-  return (
-    <div className={`image-placeholder ${variant} ${large ? "image-placeholder--large" : ""}`} role="img" aria-label={`${label} image placeholder`}>
-      <div className="placeholder-grid" />
-      <div className="placeholder-cross cross-one" /><div className="placeholder-cross cross-two" />
-      <div className="placeholder-orbit" />
-      <div className="placeholder-center"><span className="placeholder-index">CHARMTEQ / VISUAL {variant.toUpperCase()}</span><span className="placeholder-label">{label}</span><span className="placeholder-hint">IMAGE PLACEHOLDER — REPLACE WITH PROJECT PHOTOGRAPHY</span></div>
-      <span className="placeholder-corner">CQ—{variant.slice(0, 2).toUpperCase()}</span>
-    </div>
-  );
-}
+
+
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,24 +57,11 @@ export default function Home() {
     return () => observer.disconnect();
   }, [counted]);
 
-  const closeMenu = () => setMenuOpen(false);
-  const navLinks = NAVDATA;
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-        <div className="nav-shell">
-          <a href="#home" className="brand" aria-label="CHARMTEQ Engineering home"><Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={162} height={76} priority /></a>
-          <nav className="desktop-nav" aria-label="Main navigation">{navLinks.map(([label, href]) => <a key={label} href={href}>{label}</a>)}</nav>
-          <a className="nav-cta" href="#contact">Start a project <FiArrowUpRight /></a>
-          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>{menuOpen ? <FiX /> : <FiMenu />}</button>
-        </div>
-        <motion.div className="mobile-menu" initial={false} animate={{ height: menuOpen ? "auto" : 0, opacity: menuOpen ? 1 : 0 }} transition={{ duration: .28 }}>
-          {navLinks.map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}<FiArrowUpRight /></a>)}
-          <a href="#contact" onClick={closeMenu}>Start a project <FiArrowUpRight /></a>
-        </motion.div>
-      </header>
+      <Header />
 
       <main id="main">
         <section className="hero" id="home">
@@ -117,19 +88,8 @@ export default function Home() {
           <div className="mission-stamp">LOCAL<br />KNOW-HOW<br /><b>GLOBAL</b><br />STANDARDS</div>
         </section>
 
-        <section className="solutions" id="solutions">
-          <div className="solutions-heading section-pad"><div><div className="section-kicker"><span>02</span><span>WHAT WE DO</span></div><h2>Built to solve.<br /><span>Made to matter.</span></h2></div><p>From the first sketch to the final installation, we bring engineering ideas to life with precision, creativity and care.</p></div>
-          {services.map((service, index) => (
-            <article className={`service-row ${index % 2 ? "service-row-reverse" : ""}`} id={["fabrication", "heavy", "agri", "design", "smart", "site"][index]} key={service.no}>
-              <Reveal className="service-copy">
-                <div className="service-meta"><span>{service.no} / 06</span><span>{service.tag}</span></div>
-                <h3>{service.title}</h3><p>{service.desc}</p>
-                <a className="service-link" href="#contact">Discuss a project <span><FiArrowUpRight /></span></a>
-              </Reveal>
-              <Reveal className="service-visual" delay={.1}><ImagePlaceholder label={service.short} variant={service.visual} /></Reveal>
-            </article>
-          ))}
-        </section>
+
+        <SolutionsSection />
 
         <section className="process-section section-pad">
           <div className="process-top"><div className="section-kicker"><span>03</span><span>OUR APPROACH</span></div><Reveal><h2>How we deliver<br /><span>excellence.</span></h2></Reveal><p>A structured engineering methodology from concept through to commissioning and ongoing support.</p></div>

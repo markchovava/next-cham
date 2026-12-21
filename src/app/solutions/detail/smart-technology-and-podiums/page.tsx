@@ -1,15 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { motion } from "motion/react";
-import { FiArrowUpRight, FiArrowRight, FiMenu, FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { NAVDATA } from "@/_data/NAVDATA";
+
+import { useState } from "react";
+import { FiArrowUpRight, FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import Reveal from "@/_components/effects/Reveal";
 import SmartVisual from "@/_components/effects/SmartVisual";
-import Footer from "@/_components/footers/Footer";
-
-const navItems = NAVDATA;
+import Header from "@/_components/headers/Header";
 
 
 const capabilities = [
@@ -34,26 +30,12 @@ const related = [
 
 
 
-function Header() {
-  const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
-  useEffect(() => { const update = () => setScrolled(window.scrollY > 20); window.addEventListener("scroll", update, { passive: true }); update(); return () => window.removeEventListener("scroll", update); }, []);
-  return <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}><div className="nav-shell">
-    <a href="/" className="brand" aria-label="CHARMTEQ Engineering home"><Image src="/images/logo.jpg" alt="CHARMTEQ Engineering" width={162} height={76} priority /></a>
-    <nav className="desktop-nav" aria-label="Main navigation">
-      {navItems.map(([label, href]) => <a key={label} href={href} className={label === "Smart Tech" ? "active" : ""}>{label}</a>)}</nav>
-    <a className="nav-cta" href="/#contact">Start a project <FiArrowUpRight /></a>
-    <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <FiX /> : <FiMenu />}</button>
-  </div><motion.nav className="mobile-menu" initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: .25 }} aria-label="Mobile navigation">{navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}<FiArrowUpRight /></a>)}<a href="/#contact" onClick={() => setOpen(false)}>Start a project <FiArrowUpRight /></a></motion.nav></header>;
-}
-
-
-
-
-
-export default function SmartTechnologyPage() {
+export default function Page() {
   const [slide, setSlide] = useState(0); const visible = [0, 1, 2, 3].map((offset) => related[(slide + offset) % related.length]);
   return <>
+
     <Header />
+
     <main className="fabrication-page smart-page">
       <section className="fab-hero fab-wrap"><div className="fab-breadcrumb"><a href="/">HOME</a><span>/</span><span>SOLUTIONS</span><span>/</span><span>SMART TECHNOLOGY & PODIUMS</span></div>
         <Reveal>
@@ -86,6 +68,5 @@ export default function SmartTechnologyPage() {
       <section className="related-section"><div className="fab-wrap"><div className="related-heading"><Reveal><p className="fab-kicker">EXPLORE OUR EXPERTISE</p><h2>More solutions<span>.</span></h2></Reveal><div className="related-controls"><button aria-label="Previous solutions" onClick={() => setSlide((slide - 1 + related.length) % related.length)}><FiChevronLeft /></button><button aria-label="Next solutions" onClick={() => setSlide((slide + 1) % related.length)}><FiChevronRight /></button></div></div><div className="related-grid">{visible.map((item, i) => <Reveal className="related-card" delay={i * .06} key={item.type}><a href={item.href}><SmartVisual type={item.type} label={item.title} code="RELATED SOLUTION" /><div className="related-card-copy"><h3>{item.title}</h3><p>{item.desc}</p><span>EXPLORE <FiArrowUpRight /></span></div></a></Reveal>)}</div></div></section>
       <section className="fab-contact-band"><div className="fab-wrap fab-contact-inner"><div><p className="fab-kicker">UPGRADE YOUR PRESENTATION SPACE</p><h2>Make every<br /><span>connection count.</span></h2><p>Talk to our team about a custom podium, integrated AV system or smart workspace designed around the way you work.</p></div><a className="fab-button" href="/#contact">START A PROJECT <FiArrowUpRight /></a></div></section>
     </main>
-    <Footer />
   </>;
 }
