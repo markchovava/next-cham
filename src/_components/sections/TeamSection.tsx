@@ -202,7 +202,7 @@ export default function TeamSection() {
                         </motion.div>
 
                         <motion.a
-                            href="/#contact"
+                            href="/who-we-are/founder"
                             className="profile-link group"
                             variants={fadeUp}
                             whileHover={
