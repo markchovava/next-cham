@@ -13,3 +13,12 @@ export const NAVDATA: NavInterface[] = [
     ["News", "/news"],
     ["Contact", "/contact"],
 ];
+
+
+
+export const FOOTERNAVDATA: NavInterface[] = [
+    ["Home", "/"],
+    ["Who we are", "/who-we-are"],
+    ["News", "/news"],
+    ["Contact", "/contact"],
+];

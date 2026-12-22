@@ -6,30 +6,17 @@ import {
 } from "react-icons/fi";
 import Reveal from "@/_components/effects/Reveal";
 import Header from "@/_components/headers/Header";
+import { APPDATA } from "@/_data/APPDATA";
+import ContactVisual from "@/_components/sections/ContactVisual";
 
 
 
 
 
 
-function ContactVisual() {
-  return (
-    <div className="fabrication-visual contact-visual visual-site" role="img" aria-label="Engineering site work image placeholder">
-      <div className="visual-grid" />
-      <div className="visual-frame" />
-      <div className="visual-frame frame-b" />
-      <div className="visual-beam" />
-      <div className="visual-glow" />
-      <div className="visual-caption">
-        <span>CHARMTEQ / FIELD OPERATIONS</span>
-        <strong>Engineering on site.</strong>
-        <small>PROJECT PHOTOGRAPH PLACEHOLDER · BULAWAYO</small>
-      </div>
-      <span className="visual-corner">CQ—SITE</span>
-      <span className="contact-visual-tag">2 Park Road · Bulawayo</span>
-    </div>
-  );
-}
+
+
+
 
 export default function ContactPage() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -100,15 +87,17 @@ export default function ContactPage() {
             <Reveal className="contact-details" delay={0.12}>
               <div className="contact-detail">
                 <h2>COMPANY</h2>
-                <p>CHARMTEQ ENGINEERING (Private) Limited</p>
+                <p>{APPDATA.name}</p>
               </div>
               <div className="contact-detail">
                 <h2>ADDRESS</h2>
-                <p>2 Park Road, Suburbs, Bulawayo, Zimbabwe</p>
+                <p>{APPDATA.address}</p>
               </div>
               <div className="contact-detail">
                 <h2>TELEPHONE</h2>
-                <p><a href="tel:+263292332117">+263 292 332117</a><a href="tel:+263779831688">+263 779 831 688</a></p>
+                <p>
+                  {APPDATA.phone}
+                </p>
               </div>
               <div className="contact-detail">
                 <h2>EMAIL</h2>
@@ -116,7 +105,11 @@ export default function ContactPage() {
               </div>
               <div className="contact-detail contact-promise">
                 <h2>INDUSTRIAL PROMISE</h2>
-                <p>“We are committed to using engineering, innovation and technology to solve practical problems, create employment, develop young innovators, and contribute to Zimbabwe’s industrial growth.”</p>
+                <p>
+                  “We are committed to using engineering, innovation and technology
+                  to solve practical problems, create employment, develop young innovators,
+                  and contribute to Zimbabwe’s industrial growth.”
+                </p>
               </div>
               <ContactVisual />
             </Reveal>
