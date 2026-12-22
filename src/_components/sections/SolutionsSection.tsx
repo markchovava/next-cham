@@ -51,8 +51,8 @@ export default function SolutionsSection() {
 
                         <p>{service.desc}</p>
 
-                        <Link className="service-link" href="#contact">
-                            Discuss a project
+                        <Link className="service-link uppercase" href={service.href}>
+                            View More
                             <span>
                                 <FiArrowUpRight />
                             </span>

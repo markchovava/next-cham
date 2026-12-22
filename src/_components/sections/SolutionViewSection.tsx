@@ -170,12 +170,12 @@ export default function SolutionViewSection({
                                 <h2>{item.title}</h2>
                                 <p>{item.description}</p>
 
-                                <a className="product-link" href="/#contact">
-                                    {item.cta || "Learn more"}
-                                    <span>
-                                        <FiArrowRight />
-                                    </span>
-                                </a>
+                                {/* <a className="product-link" href="/#contact">
+                                        {item.cta || "Learn more"}
+                                        <span>
+                                            <FiArrowRight />
+                                        </span>
+                                    </a> */}
                             </Reveal>
 
                             <Reveal className="product-image" delay={0.1}>
@@ -327,9 +327,9 @@ function RelatedSection({
                                 <div className="related-card-copy">
                                     <h3>{item.title}</h3>
                                     <p>{item.desc}</p>
-                                    <span>
+                                    {<span>
                                         EXPLORE <FiArrowUpRight />
-                                    </span>
+                                    </span>}
                                 </div>
                             </a>
                         </Reveal>
