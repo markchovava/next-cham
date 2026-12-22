@@ -4,6 +4,8 @@ import { NewsInterface } from "@/_entity/NewsEntity";
 export const NEWSDATA: NewsInterface[] = [
     {
         id: 1,
+        image: "/media/news/06.jpg",
+        imageFile: null,
         slug: "clean-tech-electric-mill",
         category: "TECHNOLOGY",
         readTime: "4 MIN READ",
@@ -21,6 +23,8 @@ export const NEWSDATA: NewsInterface[] = [
     },
     {
         id: 2,
+        image: "/media/news/05.jpg",
+        imageFile: null,
         slug: "cnc-profiling-steel-fabrication-bulawayo",
         category: "PROJECTS",
         readTime: "3 MIN READ",
@@ -38,6 +42,8 @@ export const NEWSDATA: NewsInterface[] = [
     },
     {
         id: 3,
+        image: "/media/news/01.jpg",
+        imageFile: null,
         slug: "sustainable-agricultural-water-systems",
         category: "COMPANY",
         readTime: "5 MIN READ",
@@ -55,6 +61,8 @@ export const NEWSDATA: NewsInterface[] = [
     },
     {
         id: 4,
+        image: "/media/news/03.jpg",
+        imageFile: null,
         slug: "3d-cad-modeling-fea-rd-process",
         category: "TECHNOLOGY",
         readTime: "4 MIN READ",
@@ -72,6 +80,8 @@ export const NEWSDATA: NewsInterface[] = [
     },
     {
         id: 5,
+        image: "/media/news/02.jpg",
+        imageFile: null,
         slug: "smart-presidential-podium-presentation",
         category: "PROJECTS",
         readTime: "6 MIN READ",
@@ -109,6 +119,8 @@ export const NEWSDATA: NewsInterface[] = [
     },
     {
         id: 6,
+        image: "/media/news/04.jpg",
+        imageFile: null,
         slug: "on-site-rigging-alignment-commissioning",
         category: "COMPANY",
         readTime: "3 MIN READ",

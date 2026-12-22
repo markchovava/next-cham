@@ -3,6 +3,8 @@ import { ReactNode } from "react"
 export interface NewsInterface {
     id: number
     slug: string
+    image: string
+    imageFile: File | null
     category: string
     readTime: string
     title: string
@@ -18,6 +20,8 @@ export interface NewsInterface {
 export const NewsEntity: NewsInterface = {
     id: 0,
     slug: '',
+    image: '',
+    imageFile: null,
     category: '',
     readTime: '',
     title: '',

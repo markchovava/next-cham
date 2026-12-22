@@ -5034,3 +5034,24 @@ button {
         transition: none
     }
 }
+
+
+
+
+
+
+.news-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.news-card-image {
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.news-card-link:hover .news-card-image {
+    transform: scale(1.05);
+}
