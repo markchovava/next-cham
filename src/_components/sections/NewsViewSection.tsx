@@ -68,7 +68,7 @@ export default function NewsViewSection({
                     <div className="news-detail-content">
 
                         <Reveal>
-                            <p className="text-2xl mb-3">
+                            <p className="text-2xl my-3">
                                 {data.desc}
                             </p>
                         </Reveal>

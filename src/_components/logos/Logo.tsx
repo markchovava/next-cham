@@ -1,4 +1,5 @@
 "use client"
+import { APPDATA } from '@/_data/APPDATA'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -7,10 +8,10 @@ export default function Logo() {
     return (
         <Link href="/"
             className="brand"
-            aria-label="CHARMTEQ Engineering home">
+            aria-label={APPDATA.name}>
             <Image
-                src="/images/logo.jpg"
-                alt="CHARMTEQ Engineering"
+                src={APPDATA.image}
+                alt={APPDATA.name}
                 width={162}
                 height={76} />
         </Link>
