@@ -6,6 +6,7 @@ import { SERVICESDATA } from '@/_data/SERVICESDATA'
 import Image from 'next/image'
 import Link from 'next/link'
 import { FiArrowUpRight, FiMail, FiMapPin, FiPhone } from 'react-icons/fi'
+import Logo from '../logos/Logo'
 
 
 export default function Footer() {
@@ -13,10 +14,9 @@ export default function Footer() {
         <footer className="footer">
             <div className="footer-main">
                 <div className="footer-brand">
-                    <Image
-                        src="/images/logo.jpg"
-                        alt="CHARMTEQ Engineering"
-                        width={188} height={88} />
+                    <div className='flex'>
+                        <Logo />
+                    </div>
                     <p>
                         Engineering, innovation and technology for a stronger industrial future.
                     </p>

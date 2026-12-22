@@ -7,7 +7,7 @@ import Link from 'next/link'
 export default function Logo() {
     return (
         <Link href="/"
-            className="brand"
+            className="flex bg-white"
             aria-label={APPDATA.name}>
             <Image
                 src={APPDATA.image}

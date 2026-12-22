@@ -1,5 +1,5 @@
 export const APPDATA = {
-    image: '/media/logos/logo.jpg',
+    image: '/media/logos/logo.png',
     name: 'CHARMTEQ ENGINEERING (Private) Limited',
     contactVideo: '/media/videos/contact-panel.mp4',
     address: '2 Park Road, Suburbs, Bulawayo, Zimbabwe',
