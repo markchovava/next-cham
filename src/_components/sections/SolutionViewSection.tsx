@@ -14,6 +14,10 @@ import {
 import { SolutionInterface } from "@/_entity/SolutionEntity";
 import Image from "next/image";
 
+
+
+
+
 export default function SolutionViewSection({
     data,
 }: {
@@ -176,7 +180,7 @@ export default function SolutionViewSection({
 
                             <Reveal className="product-image" delay={0.1}>
                                 {item.image ? (
-                                    <div className="relative aspect-5/2 w-full overflow-hidden">
+                                    <div className="relative aspect-5/3 w-full overflow-hidden">
                                         <Image
                                             src={item.image}
                                             alt={item.title}
@@ -294,7 +298,7 @@ function RelatedSection({
                             key={item.slug}
                         >
                             <a href={item.href}>
-                                <div className="relative aspect-[5/2] w-full overflow-hidden bg-slate-900">
+                                <div className="relative aspect-5/3 w-full overflow-hidden bg-slate-900">
                                     {item.video?.trim() ? (
                                         <video
                                             src={item.video}

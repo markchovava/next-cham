@@ -45,29 +45,29 @@ export const SOLUTIONSDATA = [
                 title: "Solar Pumping Skids",
                 description:
                     "High-capacity solar pumping skids and mobile diesel pump trailers.",
-                image: "/images/solutions/agricultural-engineering/solar-pumping-skids.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/01_solar_pump.jpg',
             },
             {
                 title: "Water Bowsers & Tanks",
                 description:
                     "Agricultural water bowsers & tanks and irrigation manifold systems.",
-                image: "/images/solutions/agricultural-engineering/water-bowsers-and-tanks.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/02_water_bowsers.jpg',
             },
             {
                 title: "Tractor Haulage Trailers",
                 description:
                     "Tractor drawbar haulage trailers, grain handling augers, and conveyors.",
-                image: "/images/solutions/agricultural-engineering/tractor-haulage-trailers.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/03_tractor_haulage.jpg',
             },
             {
                 title: "Livestock Handling",
                 description:
                     "Livestock handling crushes & scales and bespoke cultivation attachments.",
-                image: "/images/solutions/agricultural-engineering/livestock-handling.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/04_livestock_handling.jpg',
             },
         ],
     },
@@ -117,29 +117,30 @@ export const SOLUTIONSDATA = [
                 title: "Structural Steel Frames",
                 description:
                     "Heavy structural steel frames, gantries, platforms, and plant access walkways.",
-                image: "/images/solutions/steel-and-industrial-fabrication/structural-steel-frames.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/09_structural_base_frames.jpg',
+
             },
             {
                 title: "Waste Containers",
                 description:
                     "Industrial skip bins, waste skips, and reinforced hoppers.",
-                image: "/images/solutions/steel-and-industrial-fabrication/waste-containers.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/06_waste_containers.jpg',
             },
             {
                 title: "Tipping Bodies",
                 description:
                     "Side and rear tipping trailer bodies and modified ISO shipping containers.",
-                image: "/images/solutions/steel-and-industrial-fabrication/tipping-bodies.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/07_tipping_bodies.jpg',
             },
             {
                 title: "Security Structures",
                 description:
                     "Heavy-duty security barriers, gates, material handling chutes, hoppers, and custom manifolds.",
-                image: "/images/solutions/steel-and-industrial-fabrication/security-structures.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/08_security_structures.jpg',
             },
         ],
     },
@@ -189,29 +190,29 @@ export const SOLUTIONSDATA = [
                 title: "Grinding Mill Shells",
                 description:
                     "Industrial grinding mill shells, machined trunnion & bearing housings, and gear ring mountings.",
-                image: "/images/solutions/heavy-engineering/grinding-mill-shells.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/12_grind_mill_shell.jpg',
             },
             {
                 title: "Structural Base Frames",
                 description:
                     "Fabricated structural base frames and heavy crusher support structures.",
-                image: "/images/solutions/heavy-engineering/structural-base-frames.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/09_structural_base_frames.jpg',
             },
             {
                 title: "Shaft Machining",
                 description:
                     "Shaft machining, keyway cutting, and heavy line boring & alignment.",
-                image: "/images/solutions/heavy-engineering/shaft-machining.jpg",
+                image: '/media/solutions/sub_images/10_shaft_machining.jpg',
                 cta: "LEARN MORE",
             },
             {
                 title: "Municipal Equipment",
                 description:
                     "Municipal road maintenance equipment and large-scale assemblies.",
-                image: "/images/solutions/heavy-engineering/municipal-equipment.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/11_municipal_equipment.jpg',
             },
         ],
     },
@@ -261,22 +262,22 @@ export const SOLUTIONSDATA = [
                 title: "Concept Prototyping",
                 description:
                     "Translating napkin sketches and ideas into physical, functional prototypes.",
-                image: "/images/solutions/product-design-and-rapid-rd/concept-prototyping.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/13_concept_prototyping.jpg',
             },
             {
                 title: "FEA Simulation Reports",
                 description:
                     "Finite element analysis (FEA), stress analysis, and weight optimization.",
-                image: "/images/solutions/product-design-and-rapid-rd/fea-simulation-reports.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/14_fea_simulation_reports.jpg',
             },
             {
                 title: "CAD Technical Drawings",
                 description:
                     "3D mechanical modeling, technical drawings, and preparation for local production.",
-                image: "/images/solutions/product-design-and-rapid-rd/cad-technical-drawings.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/15_cad_technical_drawings.jpg',
             },
         ],
     },
@@ -326,29 +327,29 @@ export const SOLUTIONSDATA = [
                 title: "Equipment Rigging",
                 description:
                     "On-site equipment rigging, assembly, and shaft & pulley laser alignment.",
-                image: "/images/solutions/site-commissioning-and-support/equipment-rigging.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/16_equipment_rigging.jpg',
             },
             {
                 title: "Electrical Testing",
                 description:
                     "Electrical testing, drive calibration, and operator safety training.",
-                image: "/images/solutions/site-commissioning-and-support/electrical-testing.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/19_electrical_testing.jpg',
             },
             {
                 title: "Emergency Repairs",
                 description:
                     "Emergency breakdown repairs and plant modification & retrofitting.",
-                image: "/images/solutions/site-commissioning-and-support/emergency-repairs.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/18_emergency_repairs.jpg',
             },
             {
                 title: "Preventative Maintenance",
                 description:
                     "Scheduled preventative maintenance and replacement parts fabrication.",
-                image: "/images/solutions/site-commissioning-and-support/preventative-maintenance.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/17_preventative_maintenance.jpg',
             },
         ],
     },
@@ -398,29 +399,29 @@ export const SOLUTIONSDATA = [
                 title: "Presidential Podiums",
                 description:
                     "Smart Presidential & Executive Podiums featuring integrated displays and audio.",
-                image: "/images/solutions/smart-technology-and-podiums/presidential-podiums.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/20_smart_podiums.jpg',
             },
             {
                 title: "Embedded Touch Displays",
                 description:
                     "Embedded touchscreen displays and digital clock & timer telemetry.",
-                image: "/images/solutions/smart-technology-and-podiums/embedded-touch-displays.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/21_embedded_touch_displays.jpg',
             },
             {
                 title: "Integrated Sound Systems",
                 description:
                     "Gooseneck & wireless microphone systems and integrated acoustic sound reinforcement.",
-                image: "/images/solutions/smart-technology-and-podiums/integrated-sound-systems.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/22_sound_systems.jpg',
             },
             {
                 title: "Motorized Adjustments",
                 description:
                     "Motorized height adjustment systems, USB/HDMI docks, and custom illuminated branding.",
-                image: "/images/solutions/smart-technology-and-podiums/motorized-adjustments.jpg",
                 cta: "LEARN MORE",
+                image: '/media/solutions/sub_images/23_motorized_adjustments.jpg',
             },
         ],
     },

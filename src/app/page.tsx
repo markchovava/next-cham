@@ -4,13 +4,12 @@ import { useEffect, useState } from "react";
 import { FiArrowUpRight, FiArrowRight, FiChevronDown } from "react-icons/fi";
 import Reveal from "@/_components/effects/Reveal";
 import Header from "@/_components/headers/Header";
-import { SOLUTIONSDATA } from "@/_data/SOLUTIONSDATA";
-import Link from "next/link";
 import SolutionsSection from "@/_components/sections/SolutionsSection";
+import Banner from "@/_components/banners/Banner";
 
 
 
-const services = SOLUTIONSDATA
+
 
 const process = [
   ["01", "Specify", "Engineering consultancy and design work to turn a requirement into a buildable specification."],
@@ -24,7 +23,6 @@ const process = [
 
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [counts, setCounts] = useState([0, 0, 0]);
   const [counted, setCounted] = useState(false);
@@ -64,20 +62,7 @@ export default function Home() {
       <Header />
 
       <main id="main">
-        <section className="hero" id="home">
-          <div className="hero-backdrop"><div className="hero-lines" /><div className="hero-glow" /><div className="hero-blueprint"><span>ENGINEERING / 001</span><span>DESIGN · BUILD · SUPPORT</span><span>17°49' S / 31°03' E</span></div></div>
-          <div className="hero-inner">
-            <Reveal className="hero-copy">
-              <div className="eyebrow"><span className="eyebrow-dot" /> ENGINEERING WITH PURPOSE <span className="eyebrow-line" /></div>
-              <h1>We are<br /><em>CHARMTEQ.</em></h1>
-              <p className="hero-lead">Engineering, innovation and technology to solve practical problems and contribute to Zimbabwe’s growth.</p>
-              <div className="hero-actions"><a className="button button-primary" href="#solutions">Explore our capabilities <FiArrowUpRight /></a><a className="text-link" href="#mission">Discover who we are <FiArrowRight /></a></div>
-            </Reveal>
-            <div className="hero-side-note"><span>01 / 06</span><span>ENGINEERED IN ZIMBABWE</span></div>
-          </div>
-          <a className="scroll-cue" href="#mission"><span>SCROLL TO EXPLORE</span><FiChevronDown /></a>
-          <div className="hero-bottomline"><span>BUILT ON INGENUITY.</span><span>DRIVEN BY POSSIBILITY.</span><span>© CHARMTEQ ENGINEERING</span></div>
-        </section>
+        <Banner />
 
         <section className="mission section-pad" id="mission">
           <div className="section-kicker"><span>01</span><span>OUR CORE MISSION</span></div>

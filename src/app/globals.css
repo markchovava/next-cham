@@ -276,7 +276,6 @@ button {
 
 .hero-lead {
     max-width: 510px;
-    color: #b4bdb2;
     font-size: clamp(15px, 1.45vw, 19px);
     line-height: 1.8;
 }
@@ -313,7 +312,6 @@ button {
     align-items: center;
     gap: 12px;
     font-size: 11px;
-    color: #dce3d9;
 }
 
 .text-link svg,
@@ -373,7 +371,6 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: #7d887c;
     font: 8px var(--mono);
     letter-spacing: .13em;
 }
