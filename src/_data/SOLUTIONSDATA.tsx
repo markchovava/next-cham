@@ -425,4 +425,76 @@ export const SOLUTIONSDATA = [
             },
         ],
     },
+    {
+        id: 7,
+        slug: "construction",
+        no: "07",
+        href: "/solutions/construction",
+        short: "Construction",
+        desc: "Commercial, residential, and industrial building solutions combining structural steel framing, quality masonry, and heavy-duty site logistics.",
+        tag: "BUILT TO LAST",
+        visual: "construction",
+        video: "",
+        image: "/media/solutions/images/06_construction.jpg",
+        breadcrumb: ["HOME", "CONSTRUCTION"],
+        title: "Construction",
+        overview: {
+            headline:
+                "Commercial, residential, and industrial building solutions combining structural steel framing, quality masonry, and heavy-duty site logistics.",
+            description:
+                "From ground-up brickwork and concrete slabs to full structural steel warehouse erections and municipal site operations, we deliver durable builds engineered for local conditions.",
+        },
+        capabilities: [
+            {
+                title: "Architectural Steel & Concrete",
+                description:
+                    "Modern mixed-material structures integrating reinforced concrete, brickwork, and exposed steel framing.",
+            },
+            {
+                title: "Portal Frame Warehouses",
+                description:
+                    "Heavy-duty structural steel column, rafter, and purlin erection on engineered concrete footings.",
+            },
+            {
+                title: "Masonry & Bricklaying",
+                description:
+                    "Precision brickwork, mortar finishing, and structural walling delivered by experienced site crews.",
+            },
+            {
+                title: "Site Logistics & Haulage",
+                description:
+                    "Bulk material tipping, waste removal, and municipal-grade site clearing support.",
+            },
+        ],
+        items: [
+            {
+                title: "Architectural Steel & Masonry Builds",
+                description:
+                    "Custom modern structures combining exposed brick, reinforced concrete slabs, and architectural steel canopies.",
+                cta: "LEARN MORE",
+                image: "/media/solutions/sub_images/26_architectural_steel.jpeg",
+            },
+            {
+                title: "Industrial Steel Warehouses",
+                description:
+                    "Full portal-frame steel erections with concrete pedestal foundations, rafters, and roofing purlins.",
+                cta: "LEARN MORE",
+                image: "/media/solutions/sub_images/25_industrial_steel.jpeg",
+            },
+            {
+                title: "Site Clearing & Tipping Logistics",
+                description:
+                    "Heavy-duty hydraulic tipping and waste-container haulage for municipal and active construction sites.",
+                cta: "LEARN MORE",
+                image: "/media/solutions/sub_images/27_site_clearing.jpeg",
+            },
+            {
+                title: "Bricklaying & Structural Walling",
+                description:
+                    "Skilled on-site masonry teams delivering durable load-bearing and partition brickwork.",
+                cta: "LEARN MORE",
+                image: "/media/solutions/sub_images/24_bricklaying.jpeg",
+            },
+        ],
+    },
 ];

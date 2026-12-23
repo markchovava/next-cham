@@ -4,6 +4,7 @@ import { NewsInterface } from "@/_entity/NewsEntity";
 import Link from "next/link";
 import Image from "next/image";
 import Reveal from "../effects/Reveal";
+import CTASection from "./CTASection";
 
 
 
@@ -81,6 +82,9 @@ export default function NewsViewSection({
 
                     </div>
                 </div>
+
+                {/* CTASection */}
+                <CTASection />
             </main>
         </>
     );

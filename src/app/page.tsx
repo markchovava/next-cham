@@ -6,6 +6,7 @@ import Reveal from "@/_components/effects/Reveal";
 import Header from "@/_components/headers/Header";
 import SolutionsSection from "@/_components/sections/SolutionsSection";
 import Banner from "@/_components/banners/Banner";
+import CTASection from "@/_components/sections/CTASection";
 
 
 
@@ -82,14 +83,13 @@ export default function Home() {
         </section>
 
         <section className="numbers-section" id="numbers">
-          <div className="numbers-inner">{[{ value: counts[0], label: "PEOPLE ON THE TEAM" }, { value: counts[1], label: "ENGINEERING SERVICES" }, { value: counts[2], label: "CAPABILITY AREAS" }].map((item, i) => <Reveal className="number-item" key={item.label} delay={i * .1}><span className="number-value">{String(item.value).padStart(2, "0")}<sup>+</sup></span><span className="number-label">{item.label}</span></Reveal>)}</div>
+          <div className="numbers-inner">
+            {[{ value: counts[0], label: "PEOPLE ON THE TEAM" }, { value: counts[1], label: "ENGINEERING SERVICES" }, { value: counts[2], label: "CAPABILITY AREAS" }].map((item, i) => <Reveal className="number-item" key={item.label} delay={i * .1}><span className="number-value">{String(item.value).padStart(2, "0")}<sup>+</sup></span><span className="number-label">{item.label}</span></Reveal>)}</div>
         </section>
 
-        <section className="contact-cta section-pad" id="contact">
-          <div className="section-kicker"><span>04</span><span>HAVE A PROJECT IN MIND?</span></div>
-          <Reveal><h2>Let’s make<br /><span>something work.</span></h2></Reveal>
-          <div className="contact-bottom"><p>Tell us what you’re trying to solve. Our team is ready to help turn your next engineering challenge into a practical solution.</p><a className="button button-primary" href="mailto:info@charmteq.com?subject=Project%20enquiry">Start a conversation <FiArrowUpRight /></a></div>
-        </section>
+        {/* CTASection */}
+        <CTASection />
+
       </main>
 
 

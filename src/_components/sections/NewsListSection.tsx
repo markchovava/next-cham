@@ -4,6 +4,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 import Reveal from "../effects/Reveal";
 import { NewsInterface } from "@/_entity/NewsEntity";
 import Image from "next/image";
+import CTASection from "./CTASection";
 
 
 
@@ -85,6 +86,9 @@ export default function NewsListSection({ data }: { data: NewsInterface[] }) {
                     </div>
                 </div>
             </section>
+
+            {/* CTASection */}
+            <CTASection />
         </main>
     )
 }

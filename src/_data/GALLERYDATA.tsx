@@ -1,0 +1,18 @@
+export const GALLERYDATA = [
+    '/media/images/01.jpeg',
+    '/media/images/02.jpeg',
+    '/media/images/03.jpeg',
+    '/media/images/04.jpeg',
+    '/media/images/05.jpeg',
+    '/media/images/06.jpeg',
+    '/media/images/07.jpeg',
+    '/media/images/08.jpeg',
+    '/media/images/09.jpeg',
+    '/media/images/10.jpeg',
+    '/media/images/11.jpeg',
+    '/media/images/12.jpeg',
+    '/media/images/13.jpeg',
+    '/media/images/14.jpeg',
+    '/media/images/15.jpeg',
+    '/media/images/16.jpeg',
+]

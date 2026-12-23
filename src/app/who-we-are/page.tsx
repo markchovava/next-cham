@@ -6,6 +6,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 import Header from "@/_components/headers/Header";
 import Reveal from "@/_components/effects/Reveal";
 import TeamSection from "@/_components/sections/TeamSection";
+import CTASection from "@/_components/sections/CTASection";
 
 
 
@@ -53,7 +54,8 @@ export default function Page() {
 
     <main className="about-page">
       <section className="about-hero fab-wrap">
-        <div className="about-breadcrumb"><a href="/">HOME</a><span>/</span><span>WHO WE ARE</span></div>
+        <div className="about-breadcrumb">
+          <a href="/">HOME</a><span>/</span><span>WHO WE ARE</span></div>
         <Reveal><p className="about-eyebrow"><span /> THE PEOPLE & PURPOSE BEHIND THE WORK</p><h1>Who we are<span>.</span></h1></Reveal>
         <Reveal delay={.12} className="about-office-image">
           <Image src="/media/office-building.jpg"
@@ -110,6 +112,9 @@ export default function Page() {
           </Reveal>
         </div>
       </section>
+
+      {/* CTASection */}
+      <CTASection />
 
     </main>
 

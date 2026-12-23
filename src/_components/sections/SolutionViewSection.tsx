@@ -13,6 +13,7 @@ import {
 } from "react-icons/fi";
 import { SolutionInterface } from "@/_entity/SolutionEntity";
 import Image from "next/image";
+import CTASection from "./CTASection";
 
 
 
@@ -216,32 +217,8 @@ export default function SolutionViewSection({
             />
 
 
-            <section className="fab-contact-band">
-                <div className="fab-wrap fab-contact-inner">
-                    <div>
-                        <p className="fab-kicker">
-                            HAVE A PROJECT REQUIREMENT?
-                        </p>
-
-                        <h2>
-                            Let’s build
-                            <br />
-                            <span>what’s possible.</span>
-                        </h2>
-
-                        <p>
-                            Talk to our team about your{" "}
-                            {data.short.toLowerCase()} requirements.
-                            We’ll help shape a practical solution for your
-                            operation.
-                        </p>
-                    </div>
-
-                    <a className="fab-button" href="/#contact">
-                        START A PROJECT <FiArrowUpRight />
-                    </a>
-                </div>
-            </section>
+            {/* CTASection */}
+            <CTASection />
         </main>
     );
 }

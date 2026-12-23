@@ -10,8 +10,10 @@ export const NAVDATA: NavInterface[] = [
     ["Product Design", "/solutions/product-design-and-rapid-rd"],
     ["Smart Tech", "/solutions/smart-technology-and-podiums"],
     ["Site Support", "/solutions/site-commissioning-and-support"],
+    ["Construction", "/solutions/construction"],
+    ["Gallery", "/gallery"],
     ["News", "/news"],
-    ["Contact", "/contact"],
+    /* ["Contact", "/contact"], */
 ];
 
 
